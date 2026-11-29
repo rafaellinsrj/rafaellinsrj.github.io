@@ -12,11 +12,12 @@ import {asset} from "@/lib/paths";
 // Início (layout v2, aprovado em 11/11/2026): quem eu sou, a prova em números, o que faço hoje,
 // quatro projetos, trajetória resumida, certificações e contato. Nada é repetido por inteiro das páginas internas.
 const picks = featured.map(s => caseBySlug(s)!).filter(Boolean);
-const tech = certificationGroups[0];
+// Os dois grupos técnicos (IA primeiro, depois nuvem, dados e segurança) formam o número e o resumo da página inicial.
+const tech = {items: certificationGroups.filter(g => g.id === "ia" || g.id === "nuvem-dados-seguranca").flatMap(g => g.items)};
 const logos = [...new Set(tech.items.map(c => c.issuer))].map(k => issuers[k]);
 
 const timeline = [
-  {name: "Lins Capital Group · Lins Partners", period: "2026 – hoje", text: "Fundador e CTO. Hyre, The Moneta Post e clientes como o Escolhi Brasil.", current: true},
+  {name: "Lins Capital Group · Lins Partners", period: "2026 – hoje", text: "Fundador. Engenharia de IA: equipe de 27 agentes, Hyre e clientes como o Escolhi Brasil.", current: true},
   {name: "Swiss Private", period: "2024 – 2026", text: "COO e CTO em São Paulo."},
   {name: "Escritório de advocacia", period: "2021 – 2024", text: "CTO: base de 400 para 17 mil clientes, liderando 5 desenvolvedores."},
   {name: "Rio Tech", period: "2014 – 2017", text: "CTO e sócio. Tecnologia vendida a uma empresa da Lituânia."},
@@ -26,9 +27,8 @@ export default function Home() {
   return <><Header/><main id="conteudo" className="v2">
     <section className="container v2-hero">
       <div className="v2-hero-copy">
-        <p className="status-tag tone-ok"><span className="status-dot" aria-hidden="true"/>Disponível para posições de liderança em tecnologia</p>
-        <h1>CTO que tira produtos do papel e coloca no ar.</h1>
-        <p className="v2-lead">Fundador da Lins Partners. Arquiteto sistemas com IA, segurança e dados isolados por cliente, e lidero equipes da estratégia à entrega.</p>
+        <h1>Engenheiro de IA que coloca agentes e sistemas no ar.</h1>
+        <p className="v2-lead">Construo agentes, automações e sistemas com LLMs, da arquitetura ao deploy. Na Lins Partners, trabalho com uma equipe de 27 agentes de IA que projetei. Lidero tecnologia desde 2014.</p>
         <div className="hero-actions">
           <Link className="button v2-primary" href="/projetos/">Ver projetos <Icon name="arrow-right"/></Link>
           <Link className="button secondary" href="/contato/">Fale comigo <Icon name="mail"/></Link>
@@ -42,9 +42,9 @@ export default function Home() {
 
     <section className="container" aria-label="Números">
       <dl className="v2-stats">
-        <div><dt>fundando e dirigindo empresas</dt><dd>Desde 2012</dd></div>
+        <div><dt>agentes de IA na equipe</dt><dd>27</dd></div>
         <div><dt>clientes no setor jurídico, com 5 devs</dt><dd>400 → 17 mil</dd></div>
-        <div><dt>plataformas em produção hoje</dt><dd>3</dd></div>
+        <div><dt>plataformas em produção hoje</dt><dd>2</dd></div>
         <div><dt>certificações técnicas</dt><dd>{tech.items.length}</dd></div>
       </dl>
     </section>
@@ -52,8 +52,8 @@ export default function Home() {
     <section className="container v2-block" aria-labelledby="hoje">
       <div className="v2-head"><h2 id="hoje">O que faço hoje</h2></div>
       <div className="v2-now">
-        <Link href="/experiencia/" className="v2-card"><small>Empresa principal</small><h3>Lins Partners</h3><p>Fundador e CTO. Consultoria de tecnologia: auditoria de software, CTO sob demanda, produtos com IA e equipes dedicadas.</p></Link>
-        <Link href="/projetos/hyre/" className="v2-card"><small>Produtos próprios</small><h3>Hyre · The Moneta Post</h3><p>SaaS para perfis e pequenos negócios e portal de notícias com pipeline editorial automatizado.</p></Link>
+        <Link href="/experiencia/" className="v2-card"><small>Empresa principal</small><h3>Lins Partners</h3><p>Fundador. Agentes de IA, automação e software sob medida, com uma equipe de 27 agentes de IA.</p></Link>
+        <Link href="/projetos/hyre/" className="v2-card"><small>Produto próprio</small><h3>Hyre</h3><p>SaaS de página na bio, DMs automáticas e planejador de posts para perfis e pequenos negócios.</p></Link>
         <Link href="/projetos/escolhi-brasil/" className="v2-card"><small>Cliente</small><h3>Escolhi Brasil</h3><p>CTO pela Lins Partners: arquitetura, infraestrutura, segurança e esteira de publicação.</p></Link>
       </div>
     </section>

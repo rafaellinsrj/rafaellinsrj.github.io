@@ -8,3 +8,5 @@ out/
 next-env.d.ts
 docs/fontes/
 docs/interno/
+graphify-out/
+.graphifyignore

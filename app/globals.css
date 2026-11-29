@@ -129,6 +129,7 @@ nav a:hover,.text-link:hover,.small-link:hover,.social-links a:hover,.footer a:h
 .location-note{display:flex;align-items:center;gap:10px;font-size:14px;border-left:2px solid var(--accent);padding-left:16px;margin-block:28px 36px}
 .skills-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 .skills-grid>div{padding:32px;background:var(--color-tile-gray);border-radius:16px}
+.skills-grid>.skill-lead{grid-column:1/-1}
 .skill-number{font:400 12px/1.5 var(--font-code);color:var(--muted)}
 .skills-grid h3{font-size:24px;line-height:1.27;letter-spacing:-.02em;margin:32px 0 16px}
 .skills-grid p{font-size:16px;color:var(--muted)}
@@ -570,6 +571,7 @@ a.v2-card:hover{border-color:#ffffff40}
 .v2-certs{display:flex;flex-direction:column;gap:18px}
 .v2-logos{display:flex;flex-wrap:wrap;gap:18px 28px;align-items:center}
 .v2-logos img{height:26px;width:auto;filter:grayscale(1) brightness(1.7);opacity:.85}
+.v2-logos img[src*="anthropic"]{filter:grayscale(1);border-radius:3px}
 .v2 .contact-section{margin-top:88px}
 /* cartões */
 .project-info{display:flex;flex-direction:column;flex:1}

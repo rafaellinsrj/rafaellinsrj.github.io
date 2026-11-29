@@ -9,7 +9,7 @@ export const hyre: CaseStudy = {
     "Plataforma que junta página na bio, DMs automáticas e planejador de posts: quem comenta uma palavra no post recebe o link no direct, no Instagram e no Facebook, e os posts só saem com o ok do dono do perfil.",
   role: "Fundador e CEO · produto, arquitetura e direção do desenvolvimento",
   organization: "Hyre, parte do Lins Capital Group",
-  period: "set/2026 – atual",
+  period: "ago/2026 – atual",
   stage: "Em produção",
   stageNote: "Site, planos e cadastro no ar em hyre.global desde novembro de 2026.",
   platforms: ["Web responsiva (desktop e celular)", "Página pública do perfil", "Painel do cliente", "Painel administrativo"],
