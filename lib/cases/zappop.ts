@@ -5,7 +5,7 @@ export const zappop: CaseStudy = {
   name: "ZapPop",
   group: "plataformas",
   category: "Atendimento via WhatsApp · Implantação de plataforma de terceiros",
-  summary: "Implantação, sob a marca ZapPop, de uma plataforma de atendimento multiusuário pelo WhatsApp baseada no Atendechat, produto de terceiros. Meu trabalho foi colocar a base em operação em servidor próprio, integrar o módulo da API oficial do WhatsApp, versionar e proteger a instalação e criar o site de apresentação.",
+  summary: "ZapPop é a marca de uma plataforma de atendimento multiusuário pelo WhatsApp, montada sobre uma base de terceiros. Meu trabalho foi implantá-la em servidor próprio, integrá-la à API oficial do WhatsApp, versionar e proteger a instalação e criar o site de apresentação.",
   role: "Implantação, operação e site de apresentação",
   period: "2026",
   stage: "Versão local",
@@ -25,7 +25,7 @@ export const zappop: CaseStudy = {
     problem: "Atendimento feito em um único celular não escala: conversas se perdem, não há divisão entre atendentes nem registro do que foi resolvido. Construir uma plataforma do zero levaria meses; a alternativa foi licenciar uma base pronta e cuidar da implantação, da operação e da oferta comercial.",
     constraints: "Base de terceiros com instalador próprio, que precisou de ajustes de ambiente. Servidor compartilhado com outros projetos. Duas formas de conexão com o WhatsApp: a sessão do WhatsApp Web, sem custo por mensagem, e a API oficial da Meta, com webhook e aprovação.",
     milestones: [
-      {when: "Dez/2025 a fev/2026", what: "Versões do instalador do Atendechat com suporte a múltiplas instâncias, mantido pelo fornecedor."},
+      {when: "Dez/2025 a fev/2026", what: "Versões do instalador da base com suporte a múltiplas instâncias, mantido pelo fornecedor."},
       {when: "28/03/2026", what: "Site de apresentação do ZapPop publicado, com planos, botão de contato pelo WhatsApp e ícone da marca."},
       {when: "2026", what: "Aplicação, backend e API oficial implantados em três subdomínios, com HTTPS e processos gerenciados."},
       {when: "31/07/2026", what: "Bancos e Redis do ZapPop incluídos na rotina diária de backup com retenção e cópia externa."},
@@ -46,19 +46,19 @@ export const zappop: CaseStudy = {
       "Administrei usuários e perfis de acesso da plataforma.",
     ],
     team: [
-      "Aplicação de atendimento, módulo da API oficial e instalador: desenvolvidos e mantidos pelo fornecedor do Atendechat.",
+      "Aplicação de atendimento, módulo da API oficial e instalador: desenvolvidos e mantidos pelo fornecedor da base.",
     ],
     ai: [],
   },
 
   architecture: {
-    intro: "A instalação segue a arquitetura da base Atendechat: frontend React, backend Node.js com Express e TypeScript, PostgreSQL via Sequelize, filas Bull sobre Redis e eventos em tempo real com Socket.IO. Ao lado roda o módulo da API oficial do WhatsApp em NestJS com Prisma. O site de apresentação é uma aplicação Next.js separada.",
+    intro: "A instalação segue a arquitetura da base de terceiros: frontend React, backend Node.js com Express e TypeScript, PostgreSQL via Sequelize, filas Bull sobre Redis e eventos em tempo real com Socket.IO. Ao lado roda o módulo da API oficial do WhatsApp em NestJS com Prisma. O site de apresentação é uma aplicação Next.js separada.",
     diagram: {
       title: "Implantação do ZapPop",
       tiers: [
         {label: "Acesso", nodes: ["Site de apresentação", "App de atendimento"]},
         {label: "Borda", nodes: ["nginx + HTTPS", "PM2"]},
-        {label: "Aplicação (Atendechat)", nodes: ["Backend Express", "API oficial (NestJS)", "Socket.IO"]},
+        {label: "Aplicação (base de terceiros)", nodes: ["Backend Express", "API oficial (NestJS)", "Socket.IO"]},
         {label: "Dados e filas", nodes: ["PostgreSQL", "Redis (Bull)"]},
         {label: "WhatsApp", nodes: ["Sessão WhatsApp Web", "API oficial da Meta"]},
       ],
@@ -70,7 +70,7 @@ export const zappop: CaseStudy = {
       ],
     },
     layers: [
-      {name: "Base de terceiros", content: "Atendechat: backend Node.js com Express 4, TypeScript, Sequelize 5 sobre PostgreSQL (pg), Bull 3, Socket.IO 4, biblioteca Baileys para sessões do WhatsApp Web e integração com OpenAI; frontend React 16 com Material UI."},
+      {name: "Base de terceiros", content: "Aplicação de atendimento: backend Node.js com Express 4, TypeScript, Sequelize 5 sobre PostgreSQL (pg), Bull 3, Socket.IO 4, biblioteca Baileys para sessões do WhatsApp Web e integração com OpenAI; frontend React 16 com Material UI."},
       {name: "API oficial", content: "Módulo do mesmo fornecedor em NestJS 10 com Prisma 5, PostgreSQL próprio e ioredis, com documentação Swagger e webhook por empresa e conexão."},
       {name: "Infraestrutura", content: "Servidor Linux com PM2, nginx com cabeçalhos de WebSocket, certificados Let's Encrypt por subdomínio e Redis em contêiner Docker."},
       {name: "Site de apresentação", content: "Next.js 16.2, React 19.2, TypeScript 5 e Tailwind CSS 4, com ícones Lucide, em processo próprio atrás do nginx."},
@@ -82,7 +82,7 @@ export const zappop: CaseStudy = {
     {
       title: "Licenciar a base em vez de construir",
       problem: "Uma plataforma de atendimento com filas, campanhas, agendamentos e várias conexões levaria meses para ficar estável.",
-      decision: "Adotar o Atendechat e concentrar o trabalho em implantação, operação e oferta comercial.",
+      decision: "Adotar a base de terceiros e concentrar o trabalho em implantação, operação e oferta comercial.",
       reason: "Coloca o produto em operação rapidamente e deixa a evolução do núcleo com quem o mantém.",
       tradeoff: "Dependência do fornecedor para correções e atualizações e pouca diferenciação técnica no núcleo.",
     },
@@ -109,7 +109,7 @@ export const zappop: CaseStudy = {
   ],
 
   limits: [
-    "O núcleo da aplicação é de terceiros; não há no repositório evidência de alterações próprias no código do Atendechat.",
+    "O núcleo da aplicação é de terceiros; não há no repositório evidência de alterações próprias no código da base.",
     "Próximo passo: testes automatizados próprios e monitoramento de disponibilidade documentado.",
   ],
 

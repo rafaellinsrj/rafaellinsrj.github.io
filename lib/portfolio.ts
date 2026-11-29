@@ -18,7 +18,6 @@ type Info = {kind: Kind; status: string; tone: Tone; year: string; short: string
 export const info: Record<string, Info> = {
   "hyre": {kind: "proprio", status: "No ar", tone: "ok", year: "2026", short: "Página na bio, DMs automáticas e planejador de posts para pequenos negócios."},
   "escolhi-brasil": {kind: "cliente", status: "No ar", tone: "ok", year: "2026", short: "Guia das cidades do Brasil feito por quem mora nelas, com roteiro e Passaporte."},
-  "moneta": {kind: "proprio", status: "No ar", tone: "ok", year: "2026", short: "Portal de notícias em três edições, produzido por um pipeline editorial com IA."},
   "certame": {kind: "cliente", status: "Encerrado", tone: "dim", year: "2026", short: "Campanhas com prêmios ligadas a causas, com regra e sorteio conferíveis por qualquer pessoa."},
   "vero-markets": {kind: "cliente", status: "Pausado", tone: "warn", year: "2026", short: "Mercados de previsão com livro central de ofertas sobre economia, juros e política."},
   "lmm": {kind: "cliente", status: "Encerrado", tone: "dim", year: "2026", short: "Robô formador de mercado multi-conta para a Vero Markets, com controle de risco."},
@@ -39,7 +38,7 @@ export const info: Record<string, Info> = {
 };
 
 export const order = Object.keys(info);
-export const featured = ["hyre", "escolhi-brasil", "moneta", "190-policia-militar"];
+export const featured = ["hyre", "escolhi-brasil", "190-policia-militar", "easyspa"];
 
 export const kindLabel = (k: Kind) => kinds.find(x => x.id === k)!.label;
 export const singular: Record<Kind, string> = {proprio: "Produto próprio", cliente: "Cliente", site: "Site", ferramenta: "Ferramenta", historico: "Histórico"};

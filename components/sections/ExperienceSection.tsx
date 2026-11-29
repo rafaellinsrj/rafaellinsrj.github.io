@@ -6,7 +6,7 @@ import {roles} from "@/lib/experience";
 
 // Trajetória (layout v2): uma linha do tempo só. Os cargos atuais ficam juntos sob a Lins Capital Group,
 // o caso do setor jurídico vira destaque dentro da linha e a parte "Sobre" (foto, formação e base técnica) fecha a página.
-const grouped = ["Hyre", "The Moneta Post", "Escolhi Brasil"];
+const grouped = ["Hyre", "Escolhi Brasil"];
 
 export default function ExperienceSection({page = false}: {page?: boolean}) {
   const H = page ? "h2" : "h3";
@@ -23,7 +23,7 @@ export default function ExperienceSection({page = false}: {page?: boolean}) {
           <span className="timeline-period">{main.period}</span>
           <div><H className="timeline-name">{main.company}<span className="timeline-tag timeline-tag-main">Empresa principal</span></H>
             <p className="timeline-role">{main.role}</p>
-            <p>Consultoria de tecnologia: auditoria de software e segurança, due diligence técnica, CTO e arquitetura sob demanda, produtos com IA, nuvem e DevOps e equipes dedicadas.</p>
+            <p>Consultoria de tecnologia: auditoria de software e segurança, due diligence técnica, agentes de IA e automação, arquitetura sob demanda, nuvem e DevOps e equipes dedicadas.</p>
             <ul className="v2-sub">{inside.map(r => {
               const href = link(r.link);
               return <li key={r.company}>

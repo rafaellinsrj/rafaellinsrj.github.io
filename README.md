@@ -1,18 +1,18 @@
 # Rafael Lins Gaspar · Portfólio
 
-Portfólio executivo de tecnologia: liderança como CTO, arquitetura de software, produtos com IA e estudos de caso técnicos.
+Portfólio de engenharia de IA: agentes e sistemas com LLMs em produção, liderança técnica (CTO desde 2014) e estudos de caso técnicos.
 
 **Site:** https://rafaellinsrj.github.io  
 **LinkedIn:** https://www.linkedin.com/in/rlins/
 
 ## Conteúdo
 
-- Posicionamento como CTO, experiência executiva com linha do tempo e caso do setor jurídico (anônimo).
-- Vinte estudos de caso técnicos, cada um com página própria: história, responsabilidade, arquitetura documentada, decisões, resultados, limites e galeria.
+- Posicionamento como engenheiro de IA, experiência executiva (CTO desde 2014) com linha do tempo e caso do setor jurídico (anônimo).
+- Dezenove estudos de caso técnicos, cada um com página própria: história, responsabilidade, arquitetura documentada, decisões, resultados, limites e galeria.
 - Projetos históricos da Rio Tech (190 e EasySPA) com a seção "Como eu arquitetaria hoje", identificada como proposta.
 - Sem currículo para download: a trajetória está no próprio site.
 
-As descrições identificam o estágio e o alcance de cada projeto. FiveX é um trabalho acadêmico coletivo. ZapPop apresenta implantação e customização de uma base Atendechat. As capturas identificam páginas publicadas e versões locais. O endereço linspayments.com.br apresenta o Lins UP Now, em modo de simulação.
+As descrições identificam o estágio e o alcance de cada projeto. FiveX é um trabalho acadêmico coletivo. ZapPop apresenta a implantação e a customização de uma base de terceiros. As capturas identificam páginas publicadas e versões locais. O endereço linspayments.com.br apresenta o Lins UP Now, em modo de simulação.
 
 ## Desenvolvimento
 

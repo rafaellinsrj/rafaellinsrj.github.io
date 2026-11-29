@@ -1,7 +1,8 @@
 // Conferências do site gerado em out/ (especificação V2, seção 12).
 import fs from "node:fs";
 import path from "node:path";
-const root = new URL("../out/", import.meta.url).pathname;
+import {fileURLToPath} from "node:url";
+const root = fileURLToPath(new URL("../out/", import.meta.url));
 const pages = [];
 (function walk(d) { for (const f of fs.readdirSync(d)) { const p = path.join(d, f); if (fs.statSync(p).isDirectory()) walk(p); else if (f === "index.html") pages.push(p); } })(root);
 const problems = [];
