@@ -39,7 +39,7 @@ export default function ExperienceSection({page = false}: {page?: boolean}) {
             <div><H className="timeline-name">{href ? <Link href={href} className="timeline-link">{r.company} <Icon name="arrow-up-right"/></Link> : r.company}{r.confidential && <span className="timeline-tag">Confidencial</span>}</H>
               <p className="timeline-role">{r.role}</p><p>{r.summary}</p>
               {r.confidential && <dl className="v2-legal">
-                <div><dt>Base de clientes</dt><dd>~400 → 17 mil</dd></div>
+                <div><dt>Base de clientes</dt><dd>~400 a 17 mil</dd></div>
                 <div><dt>Liderança direta</dt><dd>5 desenvolvedores</dd></div>
                 <div><dt>Organização</dt><dd>25+ pessoas</dd></div>
               </dl>}

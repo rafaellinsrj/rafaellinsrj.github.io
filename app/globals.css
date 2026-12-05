@@ -448,7 +448,7 @@ nav a:hover,.text-link:hover,.small-link:hover,.social-links a:hover,.footer a:h
 /* Foto no lugar da marca, páginas separadas */
 .brand-photo{width:40px;height:40px;border-radius:50%;object-fit:cover;object-position:center 30%;flex-shrink:0;border:1px solid var(--line)}
 nav a[aria-current="page"]{color:var(--ink);text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px}
-.nav-cta[aria-current="page"]{text-decoration:none;background:#262626}
+.nav-cta[aria-current="page"]{text-decoration:none}
 .section-page{min-height:60vh}
 .section-page>section:first-child,.section-page>.section:first-child{padding-top:72px}
 .section-heading .section-h1,.about-copy .section-h1,.contact-inner .section-h1{font-size:64px;line-height:1.16;letter-spacing:-.04em}
@@ -540,6 +540,10 @@ nav a[aria-current="page"]{color:var(--ink);text-decoration:underline;text-under
 .tone-dim{color:#a7a7a7;background:#1f1f1f}
 .v2-primary{background:var(--ink);color:#111;border-color:var(--ink);font-weight:500}.v2-primary:hover{background:#fff}
 .nav-cta{background:var(--ink);color:#111!important;border-color:var(--ink);font-weight:500}
+/* Fale comigo: texto #111 sobre fundo claro em todos os estados (normal 15,9:1; hover e página atual com o mesmo fundo claro; sem fundo escuro com texto escuro) */
+.nav-cta:hover{background:#fff}
+.nav-cta:active{background:#d8d8d8;border-color:#d8d8d8}
+.nav-cta[aria-current="page"]{background:var(--ink);box-shadow:0 0 0 3px #ffffff40}
 .v2-hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:56px;align-items:center;padding-top:88px;padding-bottom:40px}
 .v2-hero-copy h1{font-size:60px;line-height:1.04;margin:22px 0 0}
 .v2-lead{font-size:18px;line-height:1.55;color:var(--muted);margin:20px 0 0;max-width:560px}
@@ -614,8 +618,11 @@ a.v2-card:hover{border-color:#ffffff40}
 .v2-tldr dl>div:first-child{border-top:0}
 .v2-tldr dt{font-size:14px;color:var(--ink);font-weight:500}.v2-tldr dd{margin:0;font-size:15px;color:var(--muted)}
 .cert-group.lab-details{margin-top:28px}
+/* o primeiro grupo visível encosta nos chips de filtro; os grupos escondidos (hidden) não ocupam espaço */
+.cert-group.is-first{margin-top:0}
+.cert-group[hidden]{display:none}
 @media (max-width:1100px){
-  .v2-hero{grid-template-columns:1fr;gap:40px;padding-top:64px}
+  .v2-hero{grid-template-columns:minmax(0,1fr);gap:40px;padding-top:64px}
   .v2-hero-copy h1{font-size:48px}
   .v2-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .v2-split{grid-template-columns:1fr;gap:56px}
@@ -634,7 +641,7 @@ a.v2-card:hover{border-color:#ffffff40}
   .v2-block{padding-top:56px}
   .v2-head h2{font-size:26px}
   .v2-now{grid-template-columns:1fr}
-  .v2-featured{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;padding-bottom:8px;margin-inline:-20px;padding-inline:20px}
+  .v2-featured{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;padding-bottom:8px;margin-inline:-20px;padding-inline:20px;scroll-padding-inline:20px}
   .v2-featured>.project-card{flex:0 0 84%;scroll-snap-align:start}
   .v2-grid{grid-template-columns:1fr}
   .v2-page-head h1,.v2-page-head h2{font-size:40px}
@@ -646,3 +653,5 @@ a.v2-card:hover{border-color:#ffffff40}
 }
 .v2-timeline .v2-sub li{display:block;padding:16px;border-bottom:1px solid var(--line)}
 .v2-hero-copy h1,.v2-page-head h1{text-wrap:balance}
+/* LINS-001: abaixo de 375 px o container perde 4 px de margem (16 em vez de 20); a sangria dos carrosséis acompanha, senão a página rola de lado. Fica depois das regras de 720 px de propósito. */
+@media (max-width:375px){.v2-featured,.v2-filters{margin-inline:-16px;padding-inline:16px}.v2-featured{scroll-padding-inline:16px}}

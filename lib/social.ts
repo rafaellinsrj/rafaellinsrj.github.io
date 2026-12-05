@@ -7,6 +7,12 @@
 // e seguem no @ antigo até o Rafael trocar. YouTube, X, Instagram e Threads só aparecem
 // quando houver ícone deles em components/Icon.tsx (hoje não há; pedir à Tatiane; sem emoji nem logo redesenhado). 
 
+// Mensagem pré-preenchida que diz a origem do contato (pedido da Elaine, LINS-003 e LINS-004; o site é só em português).
+export const mensagemContato = "Olá, Rafael! Vi seu portfólio e quero conversar sobre um projeto.";
+export const assuntoEmail = "Contato pelo portfólio";
+// Links externos: sempre em nova aba e com rel seguro (LINS-002). mailto não usa: abre o aplicativo de e-mail, não uma aba.
+export const externalLink = {target: "_blank", rel: "noopener noreferrer"} as const;
+
 export type Rede = {id: string; label: string; icon?: "linkedin" | "github" | "message"; atual: string; novo?: string; trocado: boolean; exibir: boolean};
 
 export const redes: Rede[] = [
@@ -17,9 +23,11 @@ export const redes: Rede[] = [
   // LinkedIn: só troca se o Rafael confirmar a mudança da /in/rlins; ao trocar, atualizar também o comentário de lib/experience.ts L1.
   {id: "linkedin", label: "LinkedIn", icon: "linkedin", atual: "https://www.linkedin.com/in/rlins/", novo: "https://www.linkedin.com/in/rafaellinsai/", trocado: true, exibir: true},
   {id: "github", label: "GitHub", icon: "github", atual: "https://github.com/rafaellinsrj", trocado: false, exibir: true},
-  {id: "whatsapp", label: "WhatsApp", icon: "message", atual: "https://wa.me/5521976688686", trocado: false, exibir: true},
+  {id: "whatsapp", label: "WhatsApp", icon: "message", atual: "https://wa.me/5521976688686?text=" + encodeURIComponent(mensagemContato), trocado: false, exibir: true},
 ];
 
 export const redeUrl = (r: Rede) => (r.trocado && r.novo ? r.novo : r.atual);
 export const redesExibidas = redes.filter(r => r.exibir);
 export const email = "33.rafaellins@gmail.com";
+// encodeURIComponent codifica o espaço como %20, que é o certo em mailto (o "+" apareceria literal no assunto).
+export const mailtoHref = `mailto:${email}?subject=${encodeURIComponent(assuntoEmail)}&body=${encodeURIComponent(mensagemContato)}`;

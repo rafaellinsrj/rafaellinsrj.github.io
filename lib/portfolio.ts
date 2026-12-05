@@ -6,7 +6,7 @@ export type Tone = "ok" | "warn" | "dim" | "blue";
 
 export const kinds: {id: Kind; label: string}[] = [
   {id: "proprio", label: "Produtos próprios"},
-  {id: "cliente", label: "Clientes e sociedades"},
+  {id: "cliente", label: "Clientes"},
   {id: "site", label: "Sites"},
   {id: "ferramenta", label: "Ferramentas e pesquisa"},
   {id: "historico", label: "Histórico"},

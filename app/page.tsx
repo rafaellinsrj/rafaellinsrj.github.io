@@ -43,7 +43,7 @@ export default function Home() {
     <section className="container" aria-label="Números">
       <dl className="v2-stats">
         <div><dt>agentes de IA na equipe</dt><dd>27</dd></div>
-        <div><dt>clientes no setor jurídico, com 5 devs</dt><dd>400 → 17 mil</dd></div>
+        <div><dt>clientes no setor jurídico, com 5 devs</dt><dd>400 a 17 mil</dd></div>
         <div><dt>plataformas em produção hoje</dt><dd>2</dd></div>
         <div><dt>certificações técnicas</dt><dd>{tech.items.length}</dd></div>
       </dl>

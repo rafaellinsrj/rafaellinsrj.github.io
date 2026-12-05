@@ -1,4 +1,4 @@
-// Certificações e cursos. Fonte: PDFs e imagens em Pessoal/Certificados, o Registro de Concluídas de 15/10/2026 e os 15 PDFs da Claude Academy de 21 a 26/11/2026.
+// Certificações e cursos. Fonte: PDFs e imagens em Pessoal/Certificados, o Registro de Concluídas de 15/10/2026 e os 21 PDFs da Claude Academy: 15 de 21 a 26/11/2026, 3 de 01/12/2026 (Bedrock, Google Cloud e AI Fluency for builders) e 3 de 04/12/2026 (AI Fluency for creative work, educators e pK-12 educators). Ordem definida pela Marina (Estrategista de Marca).
 // Links de verificação só quando constam nesses arquivos (nada inventado).
 
 export type Issuer = {name: string; logo: string; logoWidth: number};
@@ -26,7 +26,8 @@ export type Certification = {
   verifyUrl?: string;
 };
 
-export type CertificationGroup = {id: string; title: string; description: string; items: Certification[]};
+// `chip`: rótulo curto do filtro da página /certificacoes/ (o título completo continua no cabeçalho do grupo).
+export type CertificationGroup = {id: string; title: string; chip: string; description: string; items: Certification[]};
 
 const img = (name: string, width: number, height: number) => ({full: `/images/certificacoes/${name}.webp`, thumb: `/images/certificacoes/${name}-mini.webp`, width, height});
 const badge = (name: string, width: number, height: number) => ({full: `/images/certificacoes/${name}.webp`, thumb: `/images/certificacoes/${name}.webp`, width, height, badge: true});
@@ -35,6 +36,7 @@ export const certificationGroups: CertificationGroup[] = [
   {
     id: "ia",
     title: "Inteligência artificial: agentes, LLMs e MCP",
+    chip: "IA",
     description: "Microsoft Applied Skills, Oracle, Databricks e Claude Academy (Anthropic), das mais próximas do trabalho com agentes às de base.",
     items: [
       {id: "microsoft-mcp-foundry", name: "Microsoft Applied Skills: Integrar ferramentas de protocolo de contexto do modelo (MCP) com agentes no Microsoft Foundry", issuer: "microsoft", kind: "Credencial Applied Skills", date: "19/10/2026", dateIso: "2026-10-19", detail: "ID da credencial 86D00605094ED435", image: img("microsoft-applied-skills-mcp-foundry", 1537, 1278), verifyUrl: "https://learn.microsoft.com/api/credentials/share/pt-br/rafaellinsgaspar-2909/86D00605094ED435?sharingId=478785CDF4636728"},
@@ -45,10 +47,13 @@ export const certificationGroups: CertificationGroup[] = [
       {id: "claude-mcp-advanced", name: "Claude Academy: Model Context Protocol: Advanced topics", issuer: "anthropic", kind: "Badge de conclusão de curso", date: "25/11/2026", dateIso: "2026-11-25", image: img("claude-academy-model-context-protocol-advanced-topics", 1600, 1171), verifyUrl: "https://academy.claude.com/verify/140cec3cfe4ef478f195f65df086085a"},
       {id: "claude-evals", name: "Claude Academy: Introduction to evals", issuer: "anthropic", kind: "Badge de conclusão de curso", date: "26/11/2026", dateIso: "2026-11-26", image: img("claude-academy-introduction-to-evals", 1600, 1171), verifyUrl: "https://academy.claude.com/verify/15311bdb631608669d469e2084476207"},
       {id: "claude-human-agent-teams", name: "Claude Academy: Building effective human-agent teams (beta)", issuer: "anthropic", kind: "Badge de conclusão de curso", date: "23/11/2026", dateIso: "2026-11-23", image: img("claude-academy-building-effective-human-agent-teams", 1600, 1171), verifyUrl: "https://academy.claude.com/verify/9ac70332e696ef1815383fd01d26bc60"},
+      {id: "claude-bedrock", name: "Claude Academy: Claude with Amazon Bedrock", issuer: "anthropic", kind: "Badge de conclusão de curso", date: "01/12/2026", dateIso: "2026-12-01", image: img("claude-academy-claude-with-amazon-bedrock", 1600, 1171), verifyUrl: "https://academy.claude.com/verify/210b31ca6c9f7a173681811c24a07f80"},
+      {id: "claude-google-cloud", name: "Claude Academy: Claude on Google Cloud", issuer: "anthropic", kind: "Badge de conclusão de curso", date: "01/12/2026", dateIso: "2026-12-01", image: img("claude-academy-claude-on-google-cloud", 1600, 1171), verifyUrl: "https://academy.claude.com/verify/d25340428f7234d13d19d99235f809ac"},
       {id: "oracle-oci-architect", name: "Oracle Cloud Infrastructure Certified Architect Associate", issuer: "oracle", kind: "Certificação profissional", date: "14/10/2026", dateIso: "2026-10-14", detail: "Exame 1Z0-1072-26 · ID 332437107OCI26CAA · válida até 14/10/2028", image: img("oracle-oci-architect-associate-certificado", 1600, 1097), verifyUrl: "https://catalog-education.oracle.com/ords/certview/sharebadge?id=3e4d2d18f32dea7a17cb3cbdc49237c3b9505f0c03d68af8d1acd37c640295ee"},
       {id: "claude-code-in-action", name: "Claude Academy: Claude Code in action", issuer: "anthropic", kind: "Badge de conclusão de curso", date: "24/11/2026", dateIso: "2026-11-24", image: img("claude-academy-claude-code-in-action", 1600, 1171), verifyUrl: "https://academy.claude.com/verify/e816cb7ccfbf938338a5be132250ee84"},
       {id: "claude-intro-mcp", name: "Claude Academy: Introduction to Model Context Protocol", issuer: "anthropic", kind: "Badge de conclusão de curso", date: "24/11/2026", dateIso: "2026-11-24", image: img("claude-academy-introduction-to-model-context-protocol", 1600, 1171), verifyUrl: "https://academy.claude.com/verify/3171fc2fc53d53f4ab2a66c723c15a83"},
       {id: "oracle-oci-ai-foundations", name: "Oracle Cloud Infrastructure Certified AI Foundations Associate", issuer: "oracle", kind: "Certificação Foundations", date: "19/10/2026", dateIso: "2026-10-19", detail: "ID 332437107OCI26AICFA · válida até 19/10/2028", image: img("oracle-oci-ai-foundations", 1600, 1097), verifyUrl: "https://catalog-education.oracle.com/ords/certview/sharebadge?id=a1d09bdd3c96064f86b05036ee3cca34ab8a2e78dd97a86ccdd1c7a1c5431470"},
+      {id: "claude-fluency-builders", name: "Claude Academy: AI Fluency for builders", issuer: "anthropic", kind: "Badge de conclusão de curso", date: "01/12/2026", dateIso: "2026-12-01", image: img("claude-academy-ai-fluency-for-builders", 1600, 1171), verifyUrl: "https://academy.claude.com/verify/32b6128d27ee9059c517de78d28d1b22"},
       {id: "databricks-genai", name: "Generative AI Fundamentals", issuer: "databricks", kind: "Curso", date: "14/10/2026", dateIso: "2026-10-14", image: img("databricks-generative-ai-fundamentals", 1600, 1132)},
       {id: "databricks-agents", name: "AI Agent Fundamentals", issuer: "databricks", kind: "Curso", date: "14/10/2026", dateIso: "2026-10-14", image: img("databricks-ai-agent-fundamentals", 1600, 1132)},
       {id: "microsoft-rag", name: "Introdução aos conceitos de geração aumentada de recuperação (RAG)", issuer: "microsoft", kind: "Módulo Microsoft Learn", date: "20/08/2026", dateIso: "2026-08-20", image: img("microsoft-learn-rag", 1600, 1102), verifyUrl: "https://learn.microsoft.com/pt-br/users/rafaellinsgaspar-2909/achievements/print/u7kz2973"},
@@ -65,6 +70,7 @@ export const certificationGroups: CertificationGroup[] = [
   {
     id: "nuvem-dados-seguranca",
     title: "Nuvem, dados e segurança",
+    chip: "Nuvem e segurança",
     description: "Certificações e credenciais de Oracle, Databricks, Fortinet e AWS.",
     items: [
       {id: "databricks-fundamentals", name: "Databricks Fundamentals Accreditation", issuer: "databricks", kind: "Acreditação", date: "14/10/2026", dateIso: "2026-10-14", image: img("databricks-fundamentals-accreditation", 1600, 1132)},
@@ -79,8 +85,12 @@ export const certificationGroups: CertificationGroup[] = [
   {
     id: "cursos",
     title: "Outros cursos",
+    chip: "Cursos",
     description: "Formação complementar em tecnologia, ferramentas e comunicação.",
     items: [
+      {id: "claude-fluency-creative", name: "Claude Academy: AI Fluency for creative work", issuer: "anthropic", kind: "Badge de conclusão de curso", date: "04/12/2026", dateIso: "2026-12-04", image: img("claude-academy-ai-fluency-for-creative-work", 1600, 1171), verifyUrl: "https://academy.claude.com/verify/f1ddd4663715542e60fde68b61a770cf"},
+      {id: "claude-fluency-educators", name: "Claude Academy: AI Fluency for educators", issuer: "anthropic", kind: "Badge de conclusão de curso", date: "04/12/2026", dateIso: "2026-12-04", image: img("claude-academy-ai-fluency-for-educators", 1600, 1171), verifyUrl: "https://academy.claude.com/verify/7ecd6d856244daab022291760ca01105"},
+      {id: "claude-fluency-pk12", name: "Claude Academy: AI Fluency for pK-12 educators", issuer: "anthropic", kind: "Badge de conclusão de curso", date: "04/12/2026", dateIso: "2026-12-04", image: img("claude-academy-ai-fluency-for-pk-12-educators", 1600, 1171), verifyUrl: "https://academy.claude.com/verify/99c0c5108a0dad651605ffcf1ad86d9c"},
       {id: "dio-web3", name: "Introdução e Visão Geral Sobre Web3", issuer: "dio", kind: "Curso · 1 hora", date: "06/12/2022", dateIso: "2022-12-06", detail: "Código C3DBD143", image: img("dio-web3", 1600, 1132)},
       {id: "eleva-excel", name: "Excel Básico", issuer: "eleva", kind: "Curso on-line · 3 horas", date: "15/03/2019", dateIso: "2019-03-15", image: img("eleva-excel-basico", 1600, 1132)},
       {id: "eleva-comunicacao", name: "Eleve a sua comunicação", issuer: "eleva", kind: "Curso on-line", date: "27/09/2018", dateIso: "2018-09-27", image: img("eleva-eleve-sua-comunicacao", 1600, 1132)},
@@ -89,6 +99,7 @@ export const certificationGroups: CertificationGroup[] = [
   {
     id: "palestrante",
     title: "Treinamentos como palestrante",
+    chip: "Palestrante",
     description: "Treinamentos internos ministrados na Eleva Educação.",
     items: [
       {id: "eleva-material-didatico", name: "Controle de Material Didático", issuer: "eleva", kind: "Palestrante · 6 horas", date: "27/09/2018", dateIso: "2018-09-27", image: img("eleva-controle-material-didatico", 1600, 1132)},

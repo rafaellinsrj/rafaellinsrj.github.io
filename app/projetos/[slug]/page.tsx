@@ -9,6 +9,7 @@ import Gallery from "@/components/case/Gallery";
 import type {Decision, Layer} from "@/lib/case-types";
 import {cases, caseBySlug} from "@/lib/cases";
 import {asset} from "@/lib/paths";
+import {externalLink} from "@/lib/social";
 import StatusTag from "@/components/case/StatusTag";
 
 type Props = {params: Promise<{slug: string}>};
@@ -92,7 +93,7 @@ export default async function CasePage({params}: Props) {
         <div><dt>Plataformas</dt><dd>{item.platforms.join(" · ")}</dd></div>
       </dl>
       {item.links.length > 0 && <div className="case-actions">{item.links.map(l =>
-        <a key={l.url} className="button secondary" href={l.url} target="_blank" rel="noreferrer">{l.label} <Icon name="external-link"/></a>
+        <a key={l.url} className="button secondary" href={l.url} {...externalLink}>{l.label} <Icon name="external-link"/><span className="sr-only"> (abre em nova aba)</span></a>
       )}</div>}
     </section>
 
