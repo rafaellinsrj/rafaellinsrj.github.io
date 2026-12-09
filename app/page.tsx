@@ -12,15 +12,20 @@ import {asset} from "@/lib/paths";
 // Início (layout v2, aprovado em 11/11/2026): quem eu sou, a prova em números, o que faço hoje,
 // quatro projetos, trajetória resumida, certificações e contato. Nada é repetido por inteiro das páginas internas.
 const picks = featured.map(s => caseBySlug(s)!).filter(Boolean);
-// Os dois grupos técnicos (IA primeiro, depois nuvem, dados e segurança) formam o número e o resumo da página inicial.
-const tech = {items: certificationGroups.filter(g => g.id === "ia" || g.id === "nuvem-dados-seguranca").flatMap(g => g.items)};
-const logos = [...new Set(tech.items.map(c => c.issuer))].map(k => issuers[k]);
+// Número e resumo das certificações (Marina, 09/12/2026): contam só as que têm exame, ou seja, `kind` que começa com
+// "Certificação" ou é "Credencial Applied Skills". Os números vêm do arquivo; nada fixo no texto.
+const allCerts = certificationGroups.flatMap(g => g.items);
+const exams = allCerts.filter(c => c.kind.startsWith("Certificação") || c.kind === "Credencial Applied Skills");
+const byIssuer = (k: keyof typeof issuers) => exams.filter(c => c.issuer === k).length;
+const claudeCourses = allCerts.filter(c => c.issuer === "anthropic").length;
+// Emissores em texto, sem logo (Manolo, 09/12/2026, opção A: logos de Oracle e Fortinet pedem autorização e não podem ser alteradas).
+const emissores = ["Oracle", "Microsoft", "Fortinet", "Anthropic"];
 
 const timeline = [
-  {name: "Lins Capital Group · Lins Partners", period: "2026 – hoje", text: "Fundador. Engenharia de IA: equipe de 27 agentes, Hyre e clientes como o Escolhi Brasil.", current: true},
-  {name: "Swiss Private", period: "2024 – 2026", text: "COO e CTO em São Paulo."},
-  {name: "Escritório de advocacia", period: "2021 – 2024", text: "CTO: base de 400 para 17 mil clientes, liderando 5 desenvolvedores."},
-  {name: "Rio Tech", period: "2014 – 2017", text: "CTO e sócio. Tecnologia vendida a uma empresa da Lituânia."},
+  {name: "Lins Capital Group · Lins Partners", period: "jun 2026 – hoje", text: "Fundador. Engenharia de IA: equipe de 27 agentes, Hyre e clientes como o Escolhi Brasil.", current: true},
+  {name: "Swiss Private", period: "jan 2024 – dez 2025", text: "COO e CTO em São Paulo. Em 2024, em paralelo ao escritório de advocacia."},
+  {name: "Escritório de advocacia", period: "jan 2021 – nov 2024", text: "CTO. Liderei 5 desenvolvedores enquanto a base passou de cerca de 400 para 15 mil clientes."},
+  {name: "Rio Tech", period: "jan 2014 – dez 2017", text: "CTO e sócio. Tecnologia vendida a uma empresa da Lituânia."},
 ];
 
 export default function Home() {
@@ -43,9 +48,9 @@ export default function Home() {
     <section className="container" aria-label="Números">
       <dl className="v2-stats">
         <div><dt>agentes de IA na equipe</dt><dd>27</dd></div>
-        <div><dt>clientes no setor jurídico, com 5 devs</dt><dd>400 a 17 mil</dd></div>
+        <div><dt>clientes no escritório de advocacia em que liderei 5 devs como CTO</dt><dd>400 para 15&nbsp;mil</dd></div>
         <div><dt>plataformas em produção hoje</dt><dd>2</dd></div>
-        <div><dt>certificações técnicas</dt><dd>{tech.items.length}</dd></div>
+        <div><dt>certificações com exame (Oracle, Microsoft, Fortinet)</dt><dd>{exams.length}</dd></div>
       </dl>
     </section>
 
@@ -59,7 +64,7 @@ export default function Home() {
     </section>
 
     <section className="container v2-block" aria-labelledby="destaques">
-      <div className="v2-head"><h2 id="destaques">Projetos em destaque</h2><Link href="/projetos/">Ver os {cases.length} projetos <Icon name="arrow-right" size={16}/></Link></div>
+      <div className="v2-head"><h2 id="destaques">Projetos em destaque</h2><Link href="/projetos/">Ver os {cases.length} estudos de caso <Icon name="arrow-right" size={16}/></Link></div>
       <div className="project-grid v2-featured">{picks.map(c => <CaseCard key={c.slug} item={c}/>)}</div>
     </section>
 
@@ -72,8 +77,8 @@ export default function Home() {
       <div>
         <div className="v2-head"><h2>Certificações</h2><Link href="/certificacoes/">Todas <Icon name="arrow-right" size={16}/></Link></div>
         <div className="v2-card v2-certs">
-          <div className="v2-logos">{logos.map(l => <img key={l.name} src={asset(l.logo)} width={l.logoWidth} height={96} alt={l.name}/>)}</div>
-          <p>{tech.items.slice(0, 3).map(c => c.name).join(", ")} e mais {tech.items.length - 3}.</p>
+          <ul className="v2-issuers" aria-label="Emissores">{emissores.map(n => <li key={n} className="status-tag">{n}</li>)}</ul>
+          <p>{byIssuer("oracle")} certificações Oracle, {byIssuer("microsoft")} Microsoft Applied Skills e Fortinet NSE 3, todas com link de verificação. E {claudeCourses} cursos concluídos na Claude Academy.</p>
         </div>
       </div>
     </section>

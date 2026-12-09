@@ -79,7 +79,7 @@ export const certificationGroups: CertificationGroup[] = [
       {id: "oracle-ai-database-foundations", name: "Oracle AI Database Certified Foundations Associate", issuer: "oracle", kind: "Certificação Foundations", date: "19/10/2026", dateIso: "2026-10-19", detail: "ID 332437107OCI26DCFA · válida até 19/10/2028", image: img("oracle-ai-database-foundations", 1600, 1097), verifyUrl: "https://catalog-education.oracle.com/ords/certview/sharebadge?id=b33089aafcd482b0e3d661aae2213bdb4056e6cc353932598250fb881262e284"},
       {id: "fortinet-nse-3", name: "Fortinet NSE 3 Certified in Cybersecurity", issuer: "fortinet", kind: "Certificação", date: "19/10/2026", dateIso: "2026-10-19", image: badge("fortinet-nse-3-cybersecurity", 601, 601), verifyUrl: "https://www.credly.com/badges/38c329f4-9a14-4fc0-b6e7-1780f1dd570f/public_url"},
       {id: "fortinet-fortigate-operator", name: "FortiGate 7.6 Operator", issuer: "fortinet", kind: "Curso com exame", date: "19/10/2026", dateIso: "2026-10-19", image: img("fortinet-fortigate-operator", 1600, 1164), verifyUrl: "https://www.credly.com/badges/ad627f88-8720-4ef4-9551-00f6581e98a6/public_url"},
-      {id: "aws-cloud-101", name: "Introduction to Cloud 101", issuer: "aws", kind: "Badge de treinamento", date: "14/10/2026", dateIso: "2026-10-14", image: badge("aws-educate-cloud-101", 601, 601)},
+      {id: "aws-cloud-101", name: "Cloud Computing 101", issuer: "aws", kind: "Badge de treinamento", date: "14/10/2026", dateIso: "2026-10-14", image: badge("aws-educate-cloud-101", 601, 601)},
     ],
   },
   {
@@ -91,7 +91,7 @@ export const certificationGroups: CertificationGroup[] = [
       {id: "claude-fluency-creative", name: "Claude Academy: AI Fluency for creative work", issuer: "anthropic", kind: "Badge de conclusão de curso", date: "04/12/2026", dateIso: "2026-12-04", image: img("claude-academy-ai-fluency-for-creative-work", 1600, 1171), verifyUrl: "https://academy.claude.com/verify/f1ddd4663715542e60fde68b61a770cf"},
       {id: "claude-fluency-educators", name: "Claude Academy: AI Fluency for educators", issuer: "anthropic", kind: "Badge de conclusão de curso", date: "04/12/2026", dateIso: "2026-12-04", image: img("claude-academy-ai-fluency-for-educators", 1600, 1171), verifyUrl: "https://academy.claude.com/verify/7ecd6d856244daab022291760ca01105"},
       {id: "claude-fluency-pk12", name: "Claude Academy: AI Fluency for pK-12 educators", issuer: "anthropic", kind: "Badge de conclusão de curso", date: "04/12/2026", dateIso: "2026-12-04", image: img("claude-academy-ai-fluency-for-pk-12-educators", 1600, 1171), verifyUrl: "https://academy.claude.com/verify/99c0c5108a0dad651605ffcf1ad86d9c"},
-      {id: "dio-web3", name: "Introdução e Visão Geral Sobre Web3", issuer: "dio", kind: "Curso · 1 hora", date: "06/12/2022", dateIso: "2022-12-06", detail: "Código C3DBD143", image: img("dio-web3", 1600, 1132)},
+      {id: "dio-web3", name: "Introdução e Visão Geral sobre Web3", issuer: "dio", kind: "Curso · 1 hora", date: "06/12/2022", dateIso: "2022-12-06", detail: "Código C3DBD143", image: img("dio-web3", 1600, 1132)},
       {id: "eleva-excel", name: "Excel Básico", issuer: "eleva", kind: "Curso on-line · 3 horas", date: "15/03/2019", dateIso: "2019-03-15", image: img("eleva-excel-basico", 1600, 1132)},
       {id: "eleva-comunicacao", name: "Eleve a sua comunicação", issuer: "eleva", kind: "Curso on-line", date: "27/09/2018", dateIso: "2018-09-27", image: img("eleva-eleve-sua-comunicacao", 1600, 1132)},
     ],
@@ -104,7 +104,7 @@ export const certificationGroups: CertificationGroup[] = [
     items: [
       {id: "eleva-material-didatico", name: "Controle de Material Didático", issuer: "eleva", kind: "Palestrante · 6 horas", date: "27/09/2018", dateIso: "2018-09-27", image: img("eleva-controle-material-didatico", 1600, 1132)},
       {id: "eleva-otrs", name: "OTRS", issuer: "eleva", kind: "Palestrante · 6 horas", date: "27/09/2018", dateIso: "2018-09-27", image: img("eleva-otrs", 1600, 1132)},
-      {id: "eleva-primeiros-socorros", name: "Primeiros Socorros", issuer: "eleva", kind: "Palestrante · 6 horas", date: "27/09/2018", dateIso: "2018-09-27", image: img("eleva-primeiros-socorros", 1600, 1132)},
+      {id: "eleva-primeiros-socorros", name: "Primeiros socorros", issuer: "eleva", kind: "Palestrante · 6 horas", date: "27/09/2018", dateIso: "2018-09-27", image: img("eleva-primeiros-socorros", 1600, 1132)},
     ],
   },
 ];

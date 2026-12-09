@@ -551,7 +551,7 @@ nav a[aria-current="page"]{color:var(--ink);text-decoration:underline;text-under
 .v2-hero-shot{display:block;background:var(--color-tile-gray);border:1px solid var(--line);border-radius:16px;padding:10px;box-shadow:0 30px 80px rgba(0,0,0,.45)}
 .v2-hero-shot img{border-radius:8px;width:100%;height:auto}
 .v2-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:24px 0 0;border:1px solid var(--line);border-radius:16px;overflow:hidden}
-.v2-stats>div{display:flex;flex-direction:column-reverse;gap:4px;padding:22px 24px;border-right:1px solid var(--line)}
+.v2-stats>div{display:flex;flex-direction:column-reverse;justify-content:flex-end;gap:4px;padding:22px 24px;border-right:1px solid var(--line)}
 .v2-stats>div:last-child{border-right:0}
 .v2-stats dd{margin:0;font-size:30px;font-weight:500;letter-spacing:-.03em}
 .v2-stats dt{font-size:13px;color:var(--muted)}
@@ -573,9 +573,7 @@ a.v2-card:hover{border-color:#ffffff40}
 .v2-tl strong{font-size:17px}.v2-tl span{font-size:13px;color:var(--muted)}
 .v2-tl p+p{font-size:15px;color:var(--muted);margin-top:2px}
 .v2-certs{display:flex;flex-direction:column;gap:18px}
-.v2-logos{display:flex;flex-wrap:wrap;gap:18px 28px;align-items:center}
-.v2-logos img{height:26px;width:auto;filter:grayscale(1) brightness(1.7);opacity:.85}
-.v2-logos img[src*="anthropic"]{filter:grayscale(1);border-radius:3px}
+.v2-issuers{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
 .v2 .contact-section{margin-top:88px}
 /* cartões */
 .project-info{display:flex;flex-direction:column;flex:1}

@@ -20,7 +20,7 @@ export const redes: Rede[] = [
   {id: "x", label: "X", atual: "https://x.com/rafaellinscto", novo: "https://x.com/rafaellinsai", trocado: true, exibir: false},
   {id: "instagram", label: "Instagram", atual: "https://www.instagram.com/rafaellinscto/", novo: "https://www.instagram.com/rafaellinsai/", trocado: true, exibir: false},
   {id: "threads", label: "Threads", atual: "https://www.threads.com/@rafaellinscto", novo: "https://www.threads.com/@rafaellinsai", trocado: true, exibir: false},
-  // LinkedIn: só troca se o Rafael confirmar a mudança da /in/rlins; ao trocar, atualizar também o comentário de lib/experience.ts L1.
+  // LinkedIn: trocado de /in/rlins para /in/rafaellinsai (confirmado na conferência da Marina, 09/12/2026).
   {id: "linkedin", label: "LinkedIn", icon: "linkedin", atual: "https://www.linkedin.com/in/rlins/", novo: "https://www.linkedin.com/in/rafaellinsai/", trocado: true, exibir: true},
   {id: "github", label: "GitHub", icon: "github", atual: "https://github.com/rafaellinsrj", trocado: false, exibir: true},
   {id: "whatsapp", label: "WhatsApp", icon: "message", atual: "https://wa.me/5521976688686?text=" + encodeURIComponent(mensagemContato), trocado: false, exibir: true},
@@ -28,6 +28,6 @@ export const redes: Rede[] = [
 
 export const redeUrl = (r: Rede) => (r.trocado && r.novo ? r.novo : r.atual);
 export const redesExibidas = redes.filter(r => r.exibir);
-export const email = "33.rafaellins@gmail.com";
+export const email = "rafael.lins@linspartners.com";
 // encodeURIComponent codifica o espaço como %20, que é o certo em mailto (o "+" apareceria literal no assunto).
 export const mailtoHref = `mailto:${email}?subject=${encodeURIComponent(assuntoEmail)}&body=${encodeURIComponent(mensagemContato)}`;

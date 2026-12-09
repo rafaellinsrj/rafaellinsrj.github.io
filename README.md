@@ -3,7 +3,7 @@
 Portfólio de engenharia de IA: agentes e sistemas com LLMs em produção, liderança técnica (CTO desde 2014) e estudos de caso técnicos.
 
 **Site:** https://rafaellinsrj.github.io  
-**LinkedIn:** https://www.linkedin.com/in/rlins/
+**LinkedIn:** https://www.linkedin.com/in/rafaellinsai/
 
 ## Conteúdo
 
