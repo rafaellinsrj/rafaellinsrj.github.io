@@ -40,7 +40,7 @@ export default function ExperienceSection({page = false}: {page?: boolean}) {
               <p className="timeline-role">{r.role}</p><p>{r.summary}</p>
               {r.confidential && <dl className="v2-legal">
                 <div><dt>Base de clientes</dt><dd>400 para 15&nbsp;mil</dd></div>
-                <div><dt>Liderança direta</dt><dd>5 desenvolvedores</dd></div>
+                <div><dt>Liderança técnica</dt><dd>Equipe de desenvolvedores</dd></div>
                 <div><dt>Organização</dt><dd>25+ pessoas</dd></div>
               </dl>}
               {r.cases && r.cases.length > 0 && <p className="timeline-cases"><span>Projetos</span>{r.cases.map(slug => {

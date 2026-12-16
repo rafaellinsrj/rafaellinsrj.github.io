@@ -5,8 +5,8 @@ export default function AboutSection({page = false, embedded = false}: {page?: b
     <section id="sobre" className="section about-section">
       <div className="container about-grid">
         <aside className="profile-card" aria-label="Apresentação de Rafael">
-          <div className="profile-top"><img src={asset("/images/rafael-lins.jpg")} width="1144" height="1280" alt="Rafael Lins Gaspar" loading="lazy"/></div>
-          <div className="profile-details"><p className="eyebrow">Rafael Lins Gaspar</p><h3>Engenharia de IA<br/>com visão de negócio.</h3><p>Agentes, LLMs e automação em produção.</p><p className="profile-place"><Icon name="map-pin" size={14}/> Teresópolis, RJ, Brasil</p></div>
+          <div className="profile-top"><img src={asset("/images/rafael-lins.jpg")} width="1144" height="1280" alt="Rafael Lins" loading="lazy"/></div>
+          <div className="profile-details"><p className="eyebrow">Rafael Lins</p><h3>Engenharia de IA<br/>com visão de negócio.</h3><p>Liderança de TI, automação de processos e IA aplicada.</p><p className="profile-place"><Icon name="map-pin" size={14}/> Teresópolis, RJ, Brasil</p></div>
         </aside>
         <div className="about-copy"><p className="eyebrow">Sobre mim</p>{page ? <h1 className="section-h1">Engenharia de IA com<br/>experiência de gestão.</h1> : <h2>Engenharia de IA com<br/>experiência de gestão.</h2>}<p className="wide-copy">Construo sistemas com modelos de linguagem que ficam no ar: agentes, RAG, automação e o controle de custo e segurança em volta deles.</p><p className="about-extra">Fundei e dirigi empresas de tecnologia desde 2014 e liderei engenharia no setor jurídico. Hoje trabalho na Lins Capital Group com uma equipe de 27 agentes de IA que projetei, e curso Inteligência Artificial na Unifeso.</p>
           {!embedded && <a className="text-link" href={asset("/experiencia/")}>Ver a trajetória completa <Icon name="arrow-up-right"/></a>}

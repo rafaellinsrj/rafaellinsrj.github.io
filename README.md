@@ -1,4 +1,4 @@
-# Rafael Lins Gaspar · Portfólio
+# Rafael Lins · Portfólio
 
 Portfólio de engenharia de IA: agentes e sistemas com LLMs em produção, liderança técnica (CTO desde 2014) e estudos de caso técnicos.
 
@@ -57,4 +57,4 @@ O projeto aceita `NEXT_PUBLIC_BASE_PATH` para publicação sob um subdiretório;
 
 Este repositório contém apenas a implementação do portfólio e seus materiais públicos. Os sistemas apresentados têm seus próprios repositórios, contextos e direitos. A presença de um projeto no portfólio não implica disponibilização de seu código ou uma licença sobre sua marca.
 
-Foto: Rafael Lins Gaspar. As telas foram capturadas nos sites públicos ou em cópias locais dos projetos. A origem de cada imagem e afirmação fica em notas internas, fora do repositório público. Números presentes nas interfaces não são apresentados como resultados profissionais comprovados.
+Foto: Rafael Lins. As telas foram capturadas nos sites públicos ou em cópias locais dos projetos. A origem de cada imagem e afirmação fica em notas internas, fora do repositório público. Números presentes nas interfaces não são apresentados como resultados profissionais comprovados.

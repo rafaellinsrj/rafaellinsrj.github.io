@@ -12,9 +12,9 @@ export default function Header({current}: {current?: Section}) {
   return (
     <header className="site-header">
       <div className="container header-inner">
-        <Link href="/" className="brand" aria-label="Rafael Lins Gaspar, início">
+        <Link href="/" className="brand" aria-label="Rafael Lins, início">
           <img className="brand-photo" src={asset("/images/rafael-lins.jpg")} width="40" height="40" alt=""/>
-          <span>Rafael Lins Gaspar<small>Engenheiro de IA · Agentes e LLMs</small></span>
+          <span>Rafael Lins<small>Engenheiro de IA · Liderança de TI</small></span>
         </Link>
         <nav aria-label="Navegação principal">
           {nav}
