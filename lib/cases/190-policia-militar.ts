@@ -9,7 +9,7 @@ export const policia190: CaseStudy = {
   group: "riotech",
   category: "Segurança pública · Plataforma web e mobile",
   summary: "Plataforma integrada que ligava cidadão, policial em campo e comando do batalhão: pedido de ajuda pelo celular, localização em tempo real e painel de gestão das ocorrências.",
-  role: "CTO e sócio da Rio Tech",
+  role: "CTO da Rio Tech",
   organization: "Rio Tech",
   period: "2014 – 2015",
   stage: "Projeto histórico",
@@ -46,7 +46,7 @@ export const policia190: CaseStudy = {
 
   responsibility: {
     leadership: [
-      "Defini com os sócios o conceito de uma plataforma única para cidadão, policial e comando, e o escopo de cada aplicativo.",
+      "Defini o conceito de uma plataforma única para cidadão, policial e comando, e o escopo de cada aplicativo.",
       "Conduzi as apresentações e os testes com órgãos de segurança pública em três estados.",
       "Decidi, diante do limite de infraestrutura da época, vender a tecnologia em vez de insistir na implantação pública.",
     ],

@@ -13,7 +13,7 @@ export default function LegalCase({level = 3}: {level?: 2 | 3}) {
       </div>
       <dl className="legal-metrics">
         <div><dt><Icon name="trending-up" size={18}/> Base de clientes</dt><dd>400 para 15&nbsp;mil</dd></div>
-        <div><dt><Icon name="users" size={18}/> Liderança direta</dt><dd>5 desenvolvedores</dd></div>
+        <div><dt><Icon name="users" size={18}/> Liderança técnica</dt><dd>Equipe de desenvolvedores</dd></div>
         <div><dt><Icon name="building" size={18}/> Organização</dt><dd>25+ colaboradores</dd></div>
       </dl>
     </article>

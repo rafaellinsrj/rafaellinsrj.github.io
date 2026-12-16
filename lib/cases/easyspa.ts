@@ -9,7 +9,7 @@ export const easyspa: CaseStudy = {
   group: "riotech",
   category: "Marketplace de beleza e bem-estar · App e painel web",
   summary: "Aplicativo que ligava clientes a profissionais e empresas de beleza e bem-estar por localização, agenda e avaliação, com uma rede de afiliados para captar profissionais e vender publicidade.",
-  role: "CTO e sócio da Rio Tech",
+  role: "CTO da Rio Tech",
   organization: "Rio Tech",
   period: "2015",
   stage: "Projeto histórico",

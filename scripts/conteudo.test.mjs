@@ -21,7 +21,7 @@ test("início: link dos projetos conta os estudos de caso publicados", () => {
 });
 
 test("início: número do escritório de advocacia", () => {
-  assert.match(inicioTxt, /clientes no escritório de advocacia em que liderei 5 devs como CTO 400 para 15 mil/);
+  assert.match(inicioTxt, /clientes no escritório de advocacia em que liderei a tecnologia como CTO 400 para 15 mil/);
 });
 
 test("início: 9 certificações com exame, card com números do arquivo e os 4 emissores em texto", () => {
@@ -36,15 +36,15 @@ test("início: 9 certificações com exame, card com números do arquivo e os 4 
 test("início: linha do tempo em mês e ano", () => {
   for (const s of [
     "Lins Capital Group · Lins Partners jun 2026 – hoje",
-    "Swiss Private jan 2024 – dez 2025 COO e CTO em São Paulo. Em 2024, em paralelo ao escritório de advocacia.",
-    "Escritório de advocacia jan 2021 – nov 2024 CTO. Liderei 5 desenvolvedores enquanto a base passou de cerca de 400 para 15 mil clientes.",
+    "Swiss Private dez 2024 – dez 2025 CTO em São Paulo, com arquitetura, sistemas financeiros, dados, segurança e operação.",
+    "Escritório de advocacia jan 2021 – nov 2024 CTO. Liderança técnica com equipe de desenvolvedores enquanto a base passou de cerca de 400 para 15 mil clientes.",
     "Rio Tech jan 2014 – dez 2017",
   ]) assert.ok(inicioTxt.includes(s), s);
 });
 
 test("trajetória: períodos confirmados e Lins Partners como produto da Lins Capital Group", () => {
   const t = texto(html("/experiencia/"));
-  for (const s of ["jun 2026 – atual", "jan 2024 – dez 2025", "jan 2021 – nov 2024", "jan 2019 – dez 2020", "jan 2014 – dez 2017"]) assert.ok(t.includes(s), s);
+  for (const s of ["jun 2026 – atual", "dez 2024 – dez 2025", "jan 2021 – nov 2024", "jan 2019 – dez 2020", "jan 2014 – dez 2017"]) assert.ok(t.includes(s), s);
   for (const h of todas) assert.doesNotMatch(texto(h), /holding/i);
   // O resumo da Lins não aparece na página (ExperienceSection usa texto próprio), mas o dado não pode voltar a dizer "holding".
   const dado = fs.readFileSync(new URL("../lib/experience.ts", import.meta.url), "utf8");

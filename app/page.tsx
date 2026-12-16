@@ -23,17 +23,17 @@ const emissores = ["Oracle", "Microsoft", "Fortinet", "Anthropic"];
 
 const timeline = [
   {name: "Lins Capital Group · Lins Partners", period: "jun 2026 – hoje", text: "Fundador. Engenharia de IA: equipe de 27 agentes, Hyre e clientes como o Escolhi Brasil.", current: true},
-  {name: "Swiss Private", period: "jan 2024 – dez 2025", text: "COO e CTO em São Paulo. Em 2024, em paralelo ao escritório de advocacia."},
-  {name: "Escritório de advocacia", period: "jan 2021 – nov 2024", text: "CTO. Liderei 5 desenvolvedores enquanto a base passou de cerca de 400 para 15 mil clientes."},
-  {name: "Rio Tech", period: "jan 2014 – dez 2017", text: "CTO e sócio. Tecnologia vendida a uma empresa da Lituânia."},
+  {name: "Swiss Private", period: "dez 2024 – dez 2025", text: "CTO em São Paulo, com arquitetura, sistemas financeiros, dados, segurança e operação."},
+  {name: "Escritório de advocacia", period: "jan 2021 – nov 2024", text: "CTO. Liderança técnica com equipe de desenvolvedores enquanto a base passou de cerca de 400 para 15 mil clientes."},
+  {name: "Rio Tech", period: "jan 2014 – dez 2017", text: "CTO. Plataforma de segurança pública com geolocalização, tempo real e visão computacional."},
 ];
 
 export default function Home() {
   return <><Header/><main id="conteudo" className="v2">
     <section className="container v2-hero">
       <div className="v2-hero-copy">
-        <h1>Engenheiro de IA que coloca agentes e sistemas no ar.</h1>
-        <p className="v2-lead">Construo agentes, automações e sistemas com LLMs, da arquitetura ao deploy. Na Lins Partners, trabalho com uma equipe de 27 agentes de IA que projetei. Lidero tecnologia desde 2014.</p>
+        <h1>Engenheiro de IA, liderança de TI e automação de processos.</h1>
+        <p className="v2-lead">Organizo tecnologia, processos e demandas e coloco sistemas em produção: backend, frontend, dados, integrações, automação e IA aplicada. Lidero tecnologia desde 2014 e hoje comando a Lins Partners e a Hyre.</p>
         <div className="hero-actions">
           <Link className="button v2-primary" href="/projetos/">Ver projetos <Icon name="arrow-right"/></Link>
           <Link className="button secondary" href="/contato/">Fale comigo <Icon name="mail"/></Link>
@@ -48,7 +48,7 @@ export default function Home() {
     <section className="container" aria-label="Números">
       <dl className="v2-stats">
         <div><dt>agentes de IA na equipe</dt><dd>27</dd></div>
-        <div><dt>clientes no escritório de advocacia em que liderei 5 devs como CTO</dt><dd>400 para 15&nbsp;mil</dd></div>
+        <div><dt>clientes no escritório de advocacia em que liderei a tecnologia como CTO</dt><dd>400 para 15&nbsp;mil</dd></div>
         <div><dt>plataformas em produção hoje</dt><dd>2</dd></div>
         <div><dt>certificações com exame (Oracle, Microsoft, Fortinet)</dt><dd>{exams.length}</dd></div>
       </dl>
