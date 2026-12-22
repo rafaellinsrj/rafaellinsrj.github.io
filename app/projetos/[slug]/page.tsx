@@ -100,7 +100,7 @@ export default async function CasePage({params}: Props) {
       <dl className="ficha">
         <div><dt>Papel</dt><dd>{item.role}</dd></div>
         {(item.organization || item.period) && <div><dt>Organização e período</dt><dd>{[item.organization, item.period].filter(Boolean).join(" · ")}</dd></div>}
-        <div><dt>Plataformas</dt><dd>{item.platforms.join(" · ")}</dd></div>
+        <div><dt>Plataformas</dt><dd><ul className="pls">{item.platforms.map(x => <li key={x}>{x}</li>)}</ul></dd></div>
       </dl>
     </section>
 

@@ -21,6 +21,7 @@ export type GalleryImage = {
   height: number;
   alt: string;          // descrição do que a tela mostra
   caption: string;      // versão/ano e contexto: "Site publicado, outubro de 2026"
+  inteira?: true;       // slide 480 x 262: a miniatura mostra a imagem toda, sem corte
 };
 
 // Diagrama: camadas de cima para baixo; cada camada tem blocos. Linhas ligam camadas vizinhas,

@@ -21,9 +21,9 @@ export const seguranca190: CaseStudy = {
     img("painel-ocorrencias-mapa.jpg", 480, 784, "Mapa do painel com cartões de ocorrência e de viatura abertos", "Ocorrências no mapa com o cartão do solicitante e da viatura designada. Dados pessoais ocultados."),
     img("painel-mapa.jpg", 480, 607, "Mapa em tela cheia com viaturas e ocorrências filtradas", "Mapa operacional com filtros de equipes, viaturas e situação da ocorrência."),
     img("painel-rota.jpg", 800, 850, "Tela de pesquisa de rota de uma equipe em campo por período, com o trajeto desenhado no mapa", "Consulta do trajeto de uma equipe em campo ou viatura por período. Identificação ocultada."),
-    img("app-cidadao-principal.jpg", 480, 262, "Slide com a tela principal do aplicativo, mapa e botão Preciso de ajuda", "App do cidadão: localização em tempo real e botão de pedido de ajuda."),
-    img("app-cidadao-ocorrencia.jpg", 480, 261, "Slide com as etapas de registro da ocorrência pelo cidadão", "Registro em duas etapas: para quem é a ajuda e se há risco de vida."),
-    img("app-agente-login.jpg", 480, 262, "Slide com a tela de login do aplicativo da equipe em campo", "App da equipe em campo: acesso por matrícula e cadastro da viatura."),
+    {...img("app-cidadao-principal.jpg", 480, 262, "Slide com a tela principal do aplicativo, mapa e botão Preciso de ajuda", "App do cidadão: localização em tempo real e botão de pedido de ajuda."), inteira: true},
+    {...img("app-cidadao-ocorrencia.jpg", 480, 261, "Slide com as etapas de registro da ocorrência pelo cidadão", "Registro em duas etapas: para quem é a ajuda e se há risco de vida."), inteira: true},
+    {...img("app-agente-login.jpg", 480, 262, "Slide com a tela de login do aplicativo da equipe em campo", "App da equipe em campo: acesso por matrícula e cadastro da viatura."), inteira: true},
   ],
 
   history: {

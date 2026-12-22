@@ -237,6 +237,8 @@ test("caso 190: só imagens sem nome de órgão, com a capa original, e o que j�
   assert.deepEqual([...usadas].sort(), naPagina);
   assert.deepEqual(fs.readdirSync(path.join(root, "images/cases/190")).filter(f => f.endsWith(".jpg")).sort(), naPagina.map(f => f + ".jpg"));
   assert.match(h, /class="cx capa">[\s\S]{0,400}?painel-dashboard\.jpg/);
+  assert.equal((h.match(/class="vidro inteira"/g) || []).length, 3); // os três slides aparecem inteiros
+  assert.match(h, /<ul class="pls"><li>Painel web do comando<\/li><li>App do cidadão/); // o ponto entre itens é do CSS e some no começo da linha
   const [antes, proposta] = texto(h.replace(/<section id="proposta"/, "§$&")).split("§");
   for (const t of ["PostGIS", "WebSocket"]) assert.ok(antes.includes(t), t);
   assert.match(proposta, /PostGIS, já usados na versão original/); assert.match(proposta, /WebSocket, como na versão original/);

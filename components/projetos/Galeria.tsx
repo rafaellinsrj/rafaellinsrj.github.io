@@ -13,7 +13,7 @@ export default function Galeria({images, name}: {images: GalleryImage[]; name: s
   if (!atual) return null;
   return <>
     <ul className="galeria">{images.map((img, i) => <li key={img.src + i}>
-      <button type="button" className="vidro" onClick={() => { setN(i); ref.current?.showModal(); }} aria-label={"Ampliar imagem: " + img.alt}>
+      <button type="button" className={img.inteira ? "vidro inteira" : "vidro"} onClick={() => { setN(i); ref.current?.showModal(); }} aria-label={"Ampliar imagem: " + img.alt}>
         <img src={asset(img.src)} width={img.width} height={img.height} alt="" loading="lazy" decoding="async"/></button>
       <p>{img.caption}</p></li>)}</ul>
     <dialog ref={ref} className="janela" aria-label={"Galeria de " + name} onClick={e => { if (e.target === ref.current) ref.current?.close(); }}

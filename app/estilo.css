@@ -218,7 +218,7 @@ picture{display:contents}
 .mais summary .ic{width:24px;height:24px;color:var(--muted);transition:transform .5s var(--e-mola)}.mais[open] summary .ic{transform:rotate(45deg)}
 .mais>div{padding:0 26px 28px}.mais>div>p{margin-bottom:20px;font-size:.9375rem;color:var(--muted)}
 .galeria{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 18px}.mais .galeria{grid-template-columns:repeat(3,minmax(0,1fr))}
-.galeria button{display:block;width:100%;padding:8px;cursor:zoom-in}.galeria img{display:block;width:100%;height:auto;aspect-ratio:36/25;object-fit:cover;object-position:50% 0;border-radius:14px}
+.galeria button{display:block;width:100%;padding:8px;cursor:zoom-in}.galeria img{display:block;width:100%;height:auto;aspect-ratio:36/25;object-fit:cover;object-position:50% 0;border-radius:14px}.galeria .inteira img{aspect-ratio:240/131}
 .galeria p{margin-top:10px;font-size:.875rem;line-height:1.5;color:var(--muted)}
 .janela{margin:auto;width:min(1180px,calc(100vw - 40px));max-width:none;max-height:calc(100dvh - 40px);overflow:auto;padding:18px;border:0;border-radius:24px;color:var(--ink);background:rgba(16,20,29,.86);-webkit-backdrop-filter:blur(26px) saturate(160%);backdrop-filter:blur(26px) saturate(160%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12),0 40px 120px #000}
 .janela::backdrop{background:rgba(2,3,7,.74)}
@@ -228,7 +228,7 @@ picture{display:contents}
 
 .caso{padding-bottom:40px}
 .caso-topo{padding-top:120px}
-.trilha{margin-bottom:60px;font-size:.875rem;color:var(--muted)}.trilha ol{display:flex;flex-wrap:wrap;gap:6px 0}.trilha li+li::before{content:"/";margin:0 10px;color:#5d6675}.trilha a{color:var(--ink2);padding:4px 0}
+.trilha{margin-bottom:60px;font-size:.875rem;color:var(--muted)}.trilha ol{display:flex;flex-wrap:wrap;gap:6px 0;margin-left:-26px;clip-path:inset(-8px -8px -8px 18px)}.trilha li{position:relative;padding-left:26px}.trilha li+li::before{content:"/";position:absolute;left:0;width:26px;text-align:center;color:#5d6675}.trilha a{color:var(--ink2);padding:4px 0}
 .caso-topo h1{margin-top:20px;max-width:13em;font-size:clamp(2.5rem,1.3rem + 4.2vw,4.75rem);line-height:1.02}
 .caso-cat{margin-top:20px;font-size:.9375rem;color:var(--c-claro)}
 .caso-intro{margin-top:16px;max-width:42em;font-size:1.1875rem;line-height:1.6;color:var(--ink2);text-wrap:pretty}
@@ -238,6 +238,8 @@ picture{display:contents}
 dt{font-size:.8125rem;font-weight:550;color:var(--muted)}
 .resumo dd,.ficha dd{margin-top:7px;font-size:.9375rem;line-height:1.6;color:var(--ink)}
 .ficha{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:26px 34px;padding:34px 34px 0}.ficha dd{color:var(--ink2)}
+/* o ponto que separa fica na margem de cada item: no começo da linha ele cai fora do recorte e some */
+.pls{display:flex;flex-wrap:wrap;margin-left:-16px;clip-path:inset(0 0 0 16px)}.pls li{position:relative;padding-left:16px}.pls li::before{content:"·";position:absolute;left:0;width:16px;text-align:center}
 .capa{margin-top:72px}.capa .tela{padding:12px}.capa img{height:auto;border-radius:13px}.capa figcaption{margin-top:14px;font-size:.875rem;color:var(--muted);text-align:center}
 .caso-corpo{display:grid;grid-template-columns:220px minmax(0,1fr);gap:76px;margin-top:120px}
 .sumario{position:sticky;top:104px;align-self:start;font-size:.875rem}
