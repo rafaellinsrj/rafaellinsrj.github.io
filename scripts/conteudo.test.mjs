@@ -15,6 +15,8 @@ const desvio = "190-policia-militar"; // página que só leva ao endereço novo
 const todas = [];
 (function walk(d) { for (const f of fs.readdirSync(d)) { const p = path.join(d, f); if (fs.statSync(p).isDirectory()) { if (f !== desvio) walk(p); } else if (f === "index.html") todas.push(fs.readFileSync(p, "utf8")); } })(root);
 
+const casosPublicados = () => fs.readdirSync(path.join(root, "projetos")).filter(s => s !== desvio && fs.statSync(path.join(root, "projetos", s)).isDirectory()).length;
+
 test("início: link dos projetos conta os estudos de caso publicados", () => {
   const casos = fs.readdirSync(path.join(root, "projetos")).filter(s => s !== desvio && fs.statSync(path.join(root, "projetos", s)).isDirectory());
   assert.match(inicioTxt, new RegExp(`Ver os ${casos.length} estudos de caso`));
@@ -22,14 +24,14 @@ test("início: link dos projetos conta os estudos de caso publicados", () => {
 });
 
 // Posicionamento de 21/12/2026 (Rafael): em 10 segundos, engenheiro de IA com sistemas em produção.
-test("início: título, subtítulo e os quatro números, com a origem dos três primeiros", () => {
+test("início: título, subtítulo, os quatro números e a linha de IA e nuvem", () => {
   assert.match(texto(inicio.match(/<h1[^>]*>[\s\S]*?<\/h1>/)[0]), /Engenheiro de IA\. Arquitetura de agentes, busca híbrida e orquestração de\smodelos\./);
   for (const s of [
     "Liderança de tecnologia desde 2014, como CTO e fundador. Autor do llm-router, roteador de modelos de código aberto.",
-    "conversas por dia atendidas pela IA 500 a 700", "tempo de resposta no atendimento 6 horas para 20 minutos", "clientes na base do escritório 400 para 15 mil", "agentes de IA na estrutura que montei 27",
-    "Tempo de resposta e clientes são valores aproximados.",
+    "liderando tecnologia 12+ anos", `projetos no portfólio ${casosPublicados()}`, "tecnologias de IA e nuvem dominadas 10", "agentes de IA em uso na Lins Partners 27",
+    "IA e nuvem: RAG, LLM, MCP, embeddings, fine-tuning, bancos vetoriais, busca semântica, prompts, multiagentes e AWS.",
   ]) assert.ok(inicioTxt.includes(s), s);
-  assert.match(inicio, /<a[^>]+href="\/projetos\/atendimento-juridico-ia\/"[^>]*>escritório de advocacia M\.A\.<\/a>/);
+  assert.doesNotMatch(inicioTxt, /agentes de IA na estrutura que montei|Os três primeiros são/);
   assert.ok(inicio.indexOf('class="numeros') < inicio.indexOf('id="hoje"'), "os números vêm logo depois da primeira tela");
 });
 
@@ -101,6 +103,46 @@ test("README: LinkedIn /in/rafaellinsai", () => {
   const r = fs.readFileSync(new URL("../README.md", import.meta.url), "utf8");
   assert.match(r, /linkedin\.com\/in\/rafaellinsai\//);
   assert.doesNotMatch(r, /\/in\/rlins\//);
+});
+
+// ----- Pedidos do Rafael de 22/12/2026 -----
+test("início: Liderança com o texto do Rafael", () => {
+  for (const s of ["Liderança Dirijo tecnologia desde 2014. No escritório de advocacia M.A., montei e liderei o time de desenvolvimento enquanto a base crescia de cerca de 400 para 15 mil clientes.",
+    "Pessoas Contratei, avaliei e formei desenvolvedores juniores até a autonomia de entrega.", "Ritmo Alinhamento com o time às segundas e fechamento às sextas.", "Sócios Prioridades e resultados em reuniões quinzenais e mensais.",
+    "Orçamento Responsável por um valor mensal de seis dígitos em tecnologia.", "Decisão Troquei um fornecedor de acompanhamento processual por integração própria com os tribunais."]) assert.ok(inicioTxt.includes(s), s);
+});
+
+test("site inteiro: sem botão de pausar, sem Gestão de Processos e com as redes no rodapé", () => {
+  const redes = ["https://www.linkedin.com/in/rafaellinsai/", "https://github.com/rafaellinsrj", "https://www.instagram.com/rafaellinsai/", "https://www.youtube.com/@rafaellinsai", "https://www.tiktok.com/@rafaellinsai", "https://www.threads.com/@rafaellinsai", "https://x.com/rafaellinsai", "https://www.facebook.com/rafaellinsai"];
+  for (const h of todas) {
+    assert.doesNotMatch(h, /Pausar a animação|Continuar a animação|Gestão de Processos/);
+    const r = h.match(/<footer class="rodape">([\s\S]*?)<\/footer>/); if (!r) continue;
+    assert.deepEqual([...r[1].matchAll(/href="([^"]+)"/g)].map(m => m[1]), redes);
+    assert.equal((r[1].match(/target="_blank" rel="noopener noreferrer"/g) || []).length, redes.length);
+    for (const n of ["LinkedIn", "GitHub", "Instagram", "YouTube", "TikTok", "Threads", "X", "Facebook"]) assert.ok(texto(r[1]).includes(` ${n} (abre em nova aba)`), n);
+  }
+  assert.ok(texto(html("/experiencia/")).includes("Idiomas Português nativo · Inglês intermediário"));
+});
+
+test("certificações: da mais importante para a menos, com a contagem certa", () => {
+  const h = html("/certificacoes/"), nomes = [...h.matchAll(/<h3>([^<]*)<\/h3>/g)].map(m => texto(m[1]).trim());
+  assert.equal(nomes.length, 42); assert.equal(new Set(nomes).size, 42);
+  assert.match(nomes[0], /MCP/); assert.match(nomes[1], /agentes no Microsoft Foundry$/); assert.match(nomes[2], /^Agentic AI/); assert.match(nomes[3], /Architect Associate$/); assert.match(nomes[4], /AI Foundations Associate$/);
+  assert.equal(nomes[12], "Fortinet NSE 3 Certified in Cybersecurity"); assert.equal(nomes[17], "FortiGate 7.6 Operator"); assert.deepEqual(nomes.slice(-2), ["Excel Básico", "Eleve a sua comunicação"]);
+  assert.match(texto(h), /Todas 42 IA 25 Nuvem e segurança 8 Cursos 6 Palestrante 3/);
+  assert.match(texto(h), /Mais cursos e treinamentos \(24\)/);
+});
+
+test("desenhos dos dois casos sem tela: no Início e no caso, com os mesmos textos", () => {
+  for (const [slug, frases] of [["atendimento-juridico-ia", ["IA que atende no WhatsApp com base em documentos", "Cerca de 20 minutos para a resposta; antes, cerca de 6 horas", "Não atinge A conversa passa para uma pessoa da equipe."]],
+    ["equipe-27-agentes", ["27 agentes de IA, com aprovação humana nas ações de risco", "No Claude Code, cada agente usa só as ferramentas do seu papel.", "O agente consulta por MCP o grafo com as decisões."]]])
+    for (const t of [inicioTxt, texto(html("/projetos/" + slug))]) for (const f of frases) assert.ok(t.includes(f), f);
+  for (const h of todas) assert.doesNotMatch(texto(h), /20 a 30 minutos/);
+});
+
+test("planeta: nenhuma potência de número negativo no sombreador", () => {
+  const s = fs.readFileSync(new URL("../lib/planeta.js", import.meta.url), "utf8");
+  assert.match(s, /D=max\(mix\(vec3\(dot\(D,vec3\(\.3,\.55,\.15\)\)\),D,1\.18\),0\.\)/);
 });
 
 // ----- Projetos -----

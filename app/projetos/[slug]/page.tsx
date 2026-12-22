@@ -126,7 +126,7 @@ export default async function CasePage({params}: Props) {
 
         <section id="arquitetura"><p className="passo">{n("arquitetura")} / Arquitetura</p><h2>Arquitetura documentada</h2>
           <p className="abre-secao">{item.architecture.intro}</p>
-          <Diagrama diagram={item.architecture.diagram} id="diagrama"/>
+          <Diagrama diagram={item.architecture.diagram} id="diagrama" slug={item.slug}/>
           <h3 className="sub-t">Camadas e tecnologias</h3>
           <Layers layers={item.architecture.layers}/>
         </section>
