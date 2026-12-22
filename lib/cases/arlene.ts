@@ -133,6 +133,6 @@ export const arlene: CaseStudy = {
     "Próximo passo: adicionar análise de acesso para medir os cliques no agendamento.",
   ],
 
-  links: [{label: "Visitar site", url: "https://psicanalista.arlenezerbini.com/", kind: "produto"}],
+  links: [],
 
 };

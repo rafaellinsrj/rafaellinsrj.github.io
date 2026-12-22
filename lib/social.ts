@@ -8,8 +8,9 @@
 // quando houver ícone deles em components/Icon.tsx (hoje não há; pedir à Tatiane; sem emoji nem logo redesenhado). 
 
 // Mensagem pré-preenchida que diz a origem do contato (pedido da Elaine, LINS-003 e LINS-004; o site é só em português).
-export const mensagemContato = "Olá, Rafael! Vi seu portfólio e quero conversar sobre um projeto.";
-export const assuntoEmail = "Contato pelo portfólio";
+export const fraseContato = "Vagas, projetos ou uma conversa sobre IA.";
+export const mensagemContato = "Olá, Rafael! Vi seu portfólio e quero conversar sobre uma vaga ou um projeto.";
+export const assuntoEmail = "Vaga ou projeto: contato pelo portfólio";
 // Links externos: sempre em nova aba e com rel seguro (LINS-002). mailto não usa: abre o aplicativo de e-mail, não uma aba.
 export const externalLink = {target: "_blank", rel: "noopener noreferrer"} as const;
 

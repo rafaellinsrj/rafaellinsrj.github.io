@@ -6,7 +6,7 @@ export const hyre: CaseStudy = {
   group: "plataformas",
   category: "SaaS para perfis e pequenos negócios · Node.js, PostgreSQL e Next.js",
   summary:
-    "Plataforma que junta página na bio, DMs automáticas e planejador de posts: quem comenta uma palavra no post recebe o link no direct, no Instagram e no Facebook, e os posts só saem com o ok do dono do perfil.",
+    "SaaS de página na bio, DMs automáticas e planejador de posts. A confirmação da rede social pode se perder depois que a mensagem já saiu, e repetir às cegas duplica o envio. Por isso, a Hyre grava a intenção e a chave de idempotência antes da chamada e confere o resultado sem confirmação antes de tentar de novo. O PostgreSQL isola os dados de cada cliente com RLS. Em 30/10/2026, 784 testes automatizados passaram sem falhas, com dados sintéticos.",
   role: "Fundador e CEO · produto, arquitetura e direção do desenvolvimento",
   organization: "Hyre, parte do Lins Capital Group",
   period: "ago/2026 – atual",

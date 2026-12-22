@@ -6,7 +6,7 @@ out/
 *.tsbuildinfo
 .DS_Store
 next-env.d.ts
-docs/fontes/
-docs/interno/
+# Textos, estudos de layout, prévias e notas internas: o repositório é público.
+docs/
 graphify-out/
 .graphifyignore

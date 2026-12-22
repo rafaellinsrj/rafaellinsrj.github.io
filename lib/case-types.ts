@@ -10,7 +10,8 @@ export type Stage =
   | "Projeto histórico"
   | "Projeto acadêmico"
   | "Simulação"
-  | "Versão local";
+  | "Versão local"
+  | "Código aberto";
 
 export type Group = "riotech" | "plataformas" | "fintech" | "ferramentas" | "sites";
 
@@ -22,12 +23,15 @@ export type GalleryImage = {
   caption: string;      // versão/ano e contexto: "Site publicado, outubro de 2026"
 };
 
-// Diagrama: camadas de cima para baixo; cada camada tem blocos. As setas ligam camadas vizinhas,
+// Diagrama: camadas de cima para baixo; cada camada tem blocos. Linhas ligam camadas vizinhas,
 // e "links" descreve as conexões em texto (vai para o texto alternativo e para a legenda).
+// `outcomes`: as saídas possíveis depois da última camada. `side`: blocos ao lado do fluxo, como integrações.
 export type Diagram = {
   title: string;
   tiers: {label: string; nodes: string[]}[];
   links: string[];
+  outcomes?: {when: string; node: string; tone: "ok" | "person"}[];
+  side?: {label: string; nodes: {name: string; note?: string}[]};
 };
 
 export type Layer = {name: string; content: string};
@@ -47,13 +51,14 @@ export type CaseStudy = {
   group: Group;
   category: string;           // ex.: "Plataforma transacional · Python"
   summary: string;            // 1 a 2 frases, usado no card e no topo
+  seo?: {title: string; description: string};   // título e descrição próprios para busca; sem isso, usa name e summary
   role: string;               // papel efetivamente exercido
   organization?: string;      // organização e período, quando publicáveis
   period?: string;
   stage: Stage;
   stageNote: string;          // o que está de fato no ar / em teste / planejado
   platforms: string[];        // Web, Android, iOS, painel administrativo...
-  cover: GalleryImage;
+  cover?: GalleryImage;       // sem capa, o cartão e a página não mostram imagem
   gallery: GalleryImage[];
 
   history: {

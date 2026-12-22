@@ -6,7 +6,7 @@ export const veroMarkets: CaseStudy = {
   group: "plataformas",
   category: "Mercado de previsões com livro de ofertas · Laravel, React, Go e Polygon",
   summary:
-    "Plataforma de mercados de previsão em que os usuários negociam probabilidades sobre economia, política, juros, esportes e grandes acontecimentos. Reúne livro central de ofertas com casamento próprio, depósitos e saques por PIX e por USDC na Polygon, resolução automática de mercados, programa de formadores de mercado, painel administrativo e interface em 20 idiomas.",
+    "Plataforma de mercados de previsão com livro de ofertas próprio, PIX, USDC na Polygon e interface em 20 idiomas. Casar ordens dentro da requisição HTTP mantinha bloqueios longos e gerava impasses no banco. A ordem passou a ter duas fases: reserva de saldo na hora e casamento em fila, serializado por resultado. Uma invariante desfaz a operação que criaria valor. O motor em Go, testado em paralelo ao principal, teve casamentos 100% idênticos nas métricas de julho de 2026.",
   role: "CTO, responsável pela tecnologia da plataforma",
   organization: "Vero Markets",
   period: "2026",

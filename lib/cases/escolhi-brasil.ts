@@ -6,7 +6,7 @@ export const escolhiBrasil: CaseStudy = {
   group: "plataformas",
   category: "Guia de cidades multi-tenant · PHP e PostgreSQL",
   summary:
-    "Guia das cidades do Brasil feito por quem mora nelas: onde comer, onde ficar, o que fazer e quem produz, com roteiro montado a partir do que o visitante escolhe, Passaporte e painéis para quem cuida de cada estado e de cada cidade.",
+    "Guia das cidades do Brasil feito por quem mora nelas. O sistema herdado usava MySQL e PostgreSQL ao mesmo tempo, e o acesso de cada parceiro dependia de filtros no código. Conduzi a migração para um único PostgreSQL 17, com RLS por estado e por cidade. A publicação passou a sair por uma esteira com 10 verificações, backup do banco e volta automática. A versão 1.13.2 saiu por ela, com 23 de 23 verificações aprovadas no site.",
   role: "CTO pela Lins Partners · arquitetura, infraestrutura, segurança e condução da entrega",
   organization: "Escolhi Brasil Tecnologia e Mídia Digital, cliente da Lins Partners",
   period: "out/2026 – atual",

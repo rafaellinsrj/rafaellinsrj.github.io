@@ -7,10 +7,10 @@ Portfólio de engenharia de IA: agentes e sistemas com LLMs em produção, lider
 
 ## Conteúdo
 
-- Posicionamento como engenheiro de IA, experiência executiva (CTO desde 2014) com linha do tempo e caso do setor jurídico (anônimo).
-- Dezenove estudos de caso técnicos, cada um com página própria: história, responsabilidade, arquitetura documentada, decisões, resultados, limites e galeria.
+- Posicionamento como engenheiro de IA, experiência executiva (CTO desde 2014) com linha do tempo e caso do setor jurídico.
+- Estudos de caso técnicos, cada um com página própria: história, responsabilidade, arquitetura documentada, decisões, resultados, limites e galeria.
 - Projetos históricos da Rio Tech (190 e EasySPA) com a seção "Como eu arquitetaria hoje", identificada como proposta.
-- Sem currículo para download: a trajetória está no próprio site.
+- Currículo em PDF: o botão aparece quando existe em `public/` o arquivo definido em `lib/resume.ts`; sem arquivo, não há botão.
 
 As descrições identificam o estágio e o alcance de cada projeto. FiveX é um trabalho acadêmico coletivo. ZapPop apresenta a implantação e a customização de uma base de terceiros. As capturas identificam páginas publicadas e versões locais. O endereço linspayments.com.br apresenta o Lins UP Now, em modo de simulação.
 
@@ -38,18 +38,20 @@ O build gera o site estático em `out/`. Não é necessário um servidor Node.js
 - `app/projetos/[slug]/page.tsx`: página técnica de cada estudo de caso, gerada no build.
 - `lib/case-types.ts`: modelo de dados de um estudo de caso.
 - `lib/cases/<slug>.ts`: conteúdo de cada estudo de caso; `lib/cases/index.ts` é gerado por `node scripts/gen-cases-index.mjs`.
+- `lib/portfolio.ts`: ordem, seções, filtros e destaques; `lib/home.ts`: textos e números da página inicial; `lib/seo.ts`: metadados por página.
 - `lib/experience.ts`: trajetória profissional (datas iguais ao LinkedIn).
-- `components/case/`: diagrama de arquitetura, galeria ampliável e card.
-- `components/Icon.tsx`: ícones SVG da biblioteca Lucide (licença ISC).
+- `components/inicio/`: peça 3D da primeira tela e demonstração dos casos; `components/projetos/`: cartão, filtros, diagrama e galeria ampliável.
+- `lib/laminas3d.js` e `lib/planeta.js`: peça 3D da primeira tela e planeta do contato, em WebGL2, sem biblioteca; `lib/pausa.ts`: pausa única das animações; `lib/rede.ts`: rede do fundo.
+- `components/Icon.tsx`: ícones SVG da biblioteca Tabler (licença MIT).
 - `scripts/qa.mjs` e `scripts/capture.mjs`: conferências do site gerado (links, imagens, emojis, currículo, títulos, rolagem horizontal e capturas).
-- `app/globals.css`: estilos e adaptação para celulares.
+- `app/estilo.css`: estilos e adaptação para celulares.
 - `public/`: foto, capturas dos projetos e ícone.
 
-As fontes Inter e IBM Plex Mono são distribuídas localmente com o site. Não há formulário que armazene dados de visitantes, rastreamento próprio ou dependência de banco de dados.
+As fontes Source Serif 4 e Plus Jakarta Sans (licença SIL OFL 1.1) são distribuídas localmente com o site. Não há formulário que armazene dados de visitantes, rastreamento próprio ou dependência de banco de dados.
 
 ## Publicação
 
-O workflow `.github/workflows/pages.yml` verifica os tipos, gera o site e publica no GitHub Pages a cada push para `main`. Em **Settings → Pages**, a fonte deve ser **GitHub Actions**.
+O workflow `.github/workflows/pages.yml` verifica os tipos, gera o site e publica no GitHub Pages a cada push para `main`. Em **Settings**, item **Pages**, a fonte deve ser **GitHub Actions**.
 
 O projeto aceita `NEXT_PUBLIC_BASE_PATH` para publicação sob um subdiretório; o workflow usa o caminho fornecido pelo GitHub Pages. A URL principal configurada é `https://rafaellinsrj.github.io`.
 

@@ -245,6 +245,6 @@ export const certame: CaseStudy = {
     "Próximo passo: modelar a participação de promotoras no fluxo financeiro de campanha quando houver arranjo comercial definido.",
   ],
 
-  links: [{label: "certame.app", url: "https://certame.app/", kind: "produto"}],
+  links: [],
 
 };

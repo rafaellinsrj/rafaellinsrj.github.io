@@ -8,7 +8,7 @@ import {asset} from "@/lib/paths";
 export const metadata: Metadata = {title: "Sobre", description: "Sobre Rafael Lins: agora no fim da página Trajetória.", robots: {index: false}};
 
 export default function Page() {
-  return <><Header current="sobre"/><main id="conteudo" className="section container">
+  return <><Header current="sobre"/><main id="conteudo" className="cx pagina">
     <meta httpEquiv="refresh" content={"0; url=" + asset("/experiencia/#sobre")}/>
     <p>Esta parte agora fica no fim da <Link href="/experiencia/#sobre">Trajetória</Link>.</p>
   </main><Footer/></>;

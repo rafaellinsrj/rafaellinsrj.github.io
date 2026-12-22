@@ -14,7 +14,8 @@ for (const file of pages) {
   const body = html.replace(/<script[\s\S]*?<\/script>/g, "").replace(/<style[\s\S]*?<\/style>/g, "");
   const text = body.replace(/<[^>]+>/g, " ");
   if (emoji.test(text)) problems.push(`${rel}: emoji ou seta Unicode no texto: ${text.match(emoji)[0]}`);
-  if (/href="[^"]*(curriculo|currículo|resume|cv)[^"]*\.pdf"/i.test(body) || /Baixar currículo/i.test(text)) problems.push(`${rel}: link ou botão de currículo`);
+  // O arquivo do currículo é conferido como qualquer link interno; aqui, só o botão sem link.
+  if (/Baixar currículo/i.test(text) && !/href="\/[^"]+\.pdf"/i.test(body)) problems.push(`${rel}: botão de currículo sem arquivo`);
   if (/grayscale|saturate\(0/.test(html)) problems.push(`${rel}: filtro de dessaturação`);
   for (const m of body.matchAll(/<img\b[^>]*>/g)) {
     images++;

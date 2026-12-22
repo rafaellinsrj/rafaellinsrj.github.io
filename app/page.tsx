@@ -2,16 +2,28 @@ import Link from "next/link";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import Icon from "@/components/Icon";
-import CaseCard from "@/components/case/CaseCard";
-import ContactSection from "@/components/sections/ContactSection";
+import Contato from "@/components/Contato";
+import ResumeButton from "@/components/ResumeButton";
+import Situacao from "@/components/Situacao";
+import Texto from "@/components/Texto";
+import Fluxo from "@/components/inicio/Fluxo";
+import Peca3D from "@/components/inicio/Peca3D";
 import {caseBySlug, cases} from "@/lib/cases";
 import {certificationGroups, issuers} from "@/lib/certifications";
-import {featured} from "@/lib/portfolio";
+import {featured, info, singular} from "@/lib/portfolio";
+import {especialidades, hero, now, stats, statsNote, termos, timeline} from "@/lib/home";
 import {asset} from "@/lib/paths";
+import {pageMeta} from "@/lib/seo";
 
-// Início (layout v2, aprovado em 11/11/2026): quem eu sou, a prova em números, o que faço hoje,
-// quatro projetos, trajetória resumida, certificações e contato. Nada é repetido por inteiro das páginas internas.
-const picks = featured.map(s => caseBySlug(s)!).filter(Boolean);
+export const metadata = pageMeta({
+  path: "/",
+  description: "Engenheiro de IA. Agentes, RAG com busca híbrida, orquestração de modelos e fine-tuning. Liderança de tecnologia desde 2014, com estudos de caso.",
+  social: "Arquitetura de agentes, busca híbrida e orquestração de modelos.",
+});
+
+// Início sobre a base escolhida pelo Rafael em 21/12/2026. Os textos vêm de lib/ e não mudam aqui.
+const destaques = featured.map(s => caseBySlug(s)!);
+const [linha1, linha2] = hero.title.split(/(?<=^[^.]*\.) /);
 // Número e resumo das certificações (Marina, 09/12/2026): contam só as que têm exame, ou seja, `kind` que começa com
 // "Certificação" ou é "Credencial Applied Skills". Os números vêm do arquivo; nada fixo no texto.
 const allCerts = certificationGroups.flatMap(g => g.items);
@@ -21,68 +33,73 @@ const claudeCourses = allCerts.filter(c => c.issuer === "anthropic").length;
 // Emissores em texto, sem logo (Manolo, 09/12/2026, opção A: logos de Oracle e Fortinet pedem autorização e não podem ser alteradas).
 const emissores = ["Oracle", "Microsoft", "Fortinet", "Anthropic"];
 
-const timeline = [
-  {name: "Lins Capital Group · Lins Partners", period: "jun 2026 – hoje", text: "Fundador. Engenharia de IA: equipe de 27 agentes, Hyre e clientes como o Escolhi Brasil.", current: true},
-  {name: "Swiss Private", period: "dez 2024 – dez 2025", text: "CTO em São Paulo, com arquitetura, sistemas financeiros, dados, segurança e operação."},
-  {name: "Escritório de advocacia", period: "jan 2021 – nov 2024", text: "CTO. Liderança técnica com equipe de desenvolvedores enquanto a base passou de cerca de 400 para 15 mil clientes."},
-  {name: "Rio Tech", period: "jan 2014 – dez 2017", text: "CTO. Plataforma de segurança pública com geolocalização, tempo real e visão computacional."},
-];
-
 export default function Home() {
-  return <><Header/><main id="conteudo" className="v2">
-    <section className="container v2-hero">
-      <div className="v2-hero-copy">
-        <h1>Engenheiro de IA, liderança de TI e automação de processos.</h1>
-        <p className="v2-lead">Organizo tecnologia, processos e demandas e coloco sistemas em produção: backend, frontend, dados, integrações, automação e IA aplicada. Lidero tecnologia desde 2014 e hoje comando a Lins Partners e a Hyre.</p>
-        <div className="hero-actions">
-          <Link className="button v2-primary" href="/projetos/">Ver projetos <Icon name="arrow-right"/></Link>
-          <Link className="button secondary" href="/contato/">Fale comigo <Icon name="mail"/></Link>
+  return <><Header current="inicio"/><main id="conteudo">
+    <section className="abertura" aria-labelledby="titulo">
+      <div className="texto">
+        <h1 id="titulo"><span className={"l1" + (linha1.length > 19 ? " longa" : "")}>{linha1.replace(" IA", "\u00a0IA")}</span> <span className="l2">{linha2}</span></h1>
+        <p className="sub">{hero.lead}</p>
+        <div className="acoes">
+          <Link className="bt pri g" href="/projetos/">Ver projetos</Link>
+          <ResumeButton/>
+          <Link className="bt g so-mesa" href="/contato/"><Icon name="mail"/>Fale comigo</Link>
         </div>
       </div>
-      <Link href="/projetos/hyre/" className="v2-hero-shot" aria-label="Abrir o estudo de caso da Hyre">
-        <div className="browser-strip" aria-hidden="true"><span/><span/><span/></div>
-        <img src={asset("/images/cases/hyre/home.jpg")} alt="Página inicial da Hyre: quem comenta recebe o link na hora pela DM" width="1440" height="1000"/>
-      </Link>
+      <Peca3D/>
     </section>
 
-    <section className="container" aria-label="Números">
-      <dl className="v2-stats">
-        <div><dt>agentes de IA na equipe</dt><dd>27</dd></div>
-        <div><dt>clientes no escritório de advocacia em que liderei a tecnologia como CTO</dt><dd>400 para 15&nbsp;mil</dd></div>
-        <div><dt>plataformas em produção hoje</dt><dd>2</dd></div>
-        <div><dt>certificações com exame (Oracle, Microsoft, Fortinet)</dt><dd>{exams.length}</dd></div>
-      </dl>
+    <section className="numeros cx" aria-label="Números">
+      <dl>{stats.map(x => <div key={x.label} className="rv"><dt>{x.label}</dt><dd className={x.value.length > 14 ? "longo" : undefined}>{x.value}</dd></div>)}</dl>
+      <p className="nota">{statsNote.before}<Link href={statsNote.link.href}>{statsNote.link.text}</Link>{statsNote.after}</p>
     </section>
 
-    <section className="container v2-block" aria-labelledby="hoje">
-      <div className="v2-head"><h2 id="hoje">O que faço hoje</h2></div>
-      <div className="v2-now">
-        <Link href="/experiencia/" className="v2-card"><small>Empresa principal</small><h3>Lins Partners</h3><p>Fundador. Agentes de IA, automação e software sob medida, com uma equipe de 27 agentes de IA.</p></Link>
-        <Link href="/projetos/hyre/" className="v2-card"><small>Produto próprio</small><h3>Hyre</h3><p>SaaS de página na bio, DMs automáticas e planejador de posts para perfis e pequenos negócios.</p></Link>
-        <Link href="/projetos/escolhi-brasil/" className="v2-card"><small>Cliente</small><h3>Escolhi Brasil</h3><p>CTO pela Lins Partners: arquitetura, infraestrutura, segurança e esteira de publicação.</p></Link>
-      </div>
+    <section className="bloco cx" aria-labelledby="hoje">
+      <h2 id="hoje" className="t2 rv">O que faço hoje</h2>
+      <ul className="hoje">{now.map(n => <li key={n.name} className="rv"><Link href={n.href} className="vidro">
+        <small>{n.tag}</small><h3>{n.name}</h3><p>{n.text}</p></Link></li>)}</ul>
     </section>
 
-    <section className="container v2-block" aria-labelledby="destaques">
-      <div className="v2-head"><h2 id="destaques">Projetos em destaque</h2><Link href="/projetos/">Ver os {cases.length} estudos de caso <Icon name="arrow-right" size={16}/></Link></div>
-      <div className="project-grid v2-featured">{picks.map(c => <CaseCard key={c.slug} item={c}/>)}</div>
+    <section className="bloco cx" aria-labelledby="especialidade">
+      <h2 id="especialidade" className="t2 rv">Especialidade técnica</h2>
+      <ul className="esp">{especialidades.map(e => <li key={e.title} className="vidro rv"><h3>{e.title}</h3><p>{e.text}</p>
+        {e.caso && <Link href={e.caso.href}><span className="so-leitor">Ver o caso: </span>{e.caso.name}</Link>}</li>)}</ul>
+      <ul className="termos" aria-label="Termos técnicos">{termos.map(x => <li key={x}>{x}</li>)}</ul>
     </section>
 
-    <section className="container v2-block v2-split">
-      <div>
-        <div className="v2-head"><h2>Trajetória</h2><Link href="/experiencia/">Completa <Icon name="arrow-right" size={16}/></Link></div>
-        <ol className="v2-tl">{timeline.map(t =>
-          <li key={t.name} className={t.current ? "is-current" : undefined}><p><strong>{t.name}</strong><span>{t.period}</span></p><p>{t.text}</p></li>)}</ol>
-      </div>
-      <div>
-        <div className="v2-head"><h2>Certificações</h2><Link href="/certificacoes/">Todas <Icon name="arrow-right" size={16}/></Link></div>
-        <div className="v2-card v2-certs">
-          <ul className="v2-issuers" aria-label="Emissores">{emissores.map(n => <li key={n} className="status-tag">{n}</li>)}</ul>
-          <p>{byIssuer("oracle")} certificações Oracle, {byIssuer("microsoft")} Microsoft Applied Skills e Fortinet NSE 3, todas com link de verificação. E {claudeCourses} cursos concluídos na Claude Academy.</p>
-        </div>
-      </div>
+    <section className="bloco cx destaques" aria-labelledby="destaques">
+      <div className="centro rv"><h2 id="destaques" className="t2">Projetos em destaque</h2>
+        <Link className="bt g" href="/projetos/">Ver os {cases.length} estudos de caso</Link></div>
+      {destaques.map(c => {
+        const i = info[c.slug], tech = c.category.split(" · ").slice(1).join(" · ");
+        return <article key={c.slug} className={"destaque" + (c.cover ? " com-tela" : "")}>
+          <div className="dq-texto rv">
+            <Situacao slug={c.slug}/>
+            <h3>{c.name}</h3>
+            <p>{i.short}</p>
+            <p className="dq-meta">{[singular[i.kind], i.org, i.year].filter(Boolean).join(" · ")}{tech ? " · " + tech : ""}</p>
+            <Link className="bt g" href={"/projetos/" + c.slug + "/"}>Ler estudo de caso<span className="so-leitor">: {c.name}</span></Link>
+          </div>
+          <div className="dq-demo vidro">{c.cover
+            ? <div className="tela"><img src={asset(c.cover.src)} alt={c.cover.alt} width={c.cover.width} height={c.cover.height} loading="lazy" decoding="async"/></div>
+            : <Fluxo diagram={c.architecture.diagram}/>}</div>
+        </article>;
+      })}
     </section>
 
-    <ContactSection/>
+    <section className="bloco cx traj" aria-labelledby="trajetoria">
+      <div className="traj-titulo"><h2 id="trajetoria" className="t2">Trajetória</h2>
+        <Link className="bt g" href="/experiencia/">Completa<span className="so-leitor">: ver a trajetória</span></Link></div>
+      <ol className="linha">{timeline.map(t => <li key={t.name} className={t.current ? "agora" : undefined}>
+        <h3>{t.name}</h3> <p className="periodo">{t.period}</p> <p><Texto>{t.text}</Texto></p></li>)}</ol>
+    </section>
+
+    <section className="bloco cx certs" aria-labelledby="certificacoes">
+      <h2 id="certificacoes" className="t2 rv">Certificações</h2>
+      <ul className="emissores rv" aria-label="Emissores">{emissores.map(n => <li key={n}>{n}</li>)}</ul>
+      <p className="certs-texto">{byIssuer("microsoft")} Microsoft Applied Skills, em agentes e em MCP, {byIssuer("oracle")} certificações Oracle, entre elas Agentic AI, e Fortinet NSE 3, todas com link de verificação. Mais {claudeCourses} cursos concluídos na Claude Academy.</p>
+      <Link className="bt g" href="/certificacoes/">Todas<span className="so-leitor"> as certificações</span></Link>
+    </section>
+
+    <Contato/>
   </main><Footer/></>;
 }
