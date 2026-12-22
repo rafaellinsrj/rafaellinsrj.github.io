@@ -3,17 +3,15 @@ import {useEffect, useRef, useState} from "react";
 import Icon from "@/components/Icon";
 import {asset} from "@/lib/paths";
 import {externalLink} from "@/lib/social";
-import {certificationGroups, issuers, type Certification} from "@/lib/certifications";
+import {abertas, certificationGroups, certifications as all, issuers, type Certification} from "@/lib/certifications";
 
-const all = certificationGroups.flatMap(g => g.items);
-
-// Grade de certificações agrupadas; a imagem abre um <dialog> ampliado com navegação pelo teclado.
+// Grade de certificações, da mais importante para a menos; a imagem abre um <dialog> ampliado com navegação pelo teclado.
 export default function Certificacoes() {
   const ref = useRef<HTMLDialogElement>(null);
   const [index, setIndex] = useState(0);
-  // Filtro por categoria (mesmo padrão dos chips de /projetos/): todos os grupos ficam no HTML; sem JavaScript aparece tudo.
+  // Filtro por categoria (mesmo padrão dos chips de /projetos/). O HTML gerado traz todas; sem JavaScript aparece tudo.
   const [on, setOn] = useState<string>("todas");
-  const list = on === "todas" ? all : certificationGroups.find(g => g.id === on)?.items ?? all;
+  const list = on === "todas" ? all : certificationGroups.find(g => g.id === on)!.items;
   const open = (c: Certification) => { setIndex(list.indexOf(c)); ref.current?.showModal(); };
   const move = (d: number) => setIndex(i => (i + d + list.length) % list.length);
   useEffect(() => {
@@ -25,16 +23,8 @@ export default function Certificacoes() {
   const current = list[index] ?? list[0];
   const total = all.length, links = all.filter(c => c.verifyUrl).length;
 
-  return <>
-    <div className="pg-topo"><h1>Certificações</h1>
-      <p>{total} certificados e credenciais, com inteligência artificial em primeiro lugar. Clique na imagem para ampliar; quando houver, o botão Verificar abre a página oficial do emissor.</p></div>
-    <div className="filtros" role="group" aria-label="Filtrar certificações">
-      <button type="button" aria-pressed={on === "todas"} onClick={() => setOn("todas")}>Todas <span>{total}</span></button>
-      {certificationGroups.map(g => <button key={g.id} type="button" aria-pressed={on === g.id} onClick={() => setOn(g.id)}>{g.chip} <span>{g.items.length}</span></button>)}
-    </div>
-    {certificationGroups.map((g, gi) => {
-      const oculto = on !== "todas" && on !== g.id;
-      const grade = <ul className="grade cert-grade">{g.items.map(c => {
+  const grupo = certificationGroups.find(g => g.id === on);
+  const grade = (itens: Certification[]) => <ul className="grade cert-grade">{itens.map(c => {
         const issuer = issuers[c.issuer];
         return <li key={c.id} className="vidro cert">
           <button type="button" className={"cert-mini" + (c.image.badge ? " selo" : "")} onClick={() => open(c)} aria-label={"Ampliar certificado: " + c.name}>
@@ -47,11 +37,18 @@ export default function Certificacoes() {
             {c.verifyUrl ? <a className="bt" href={c.verifyUrl} {...externalLink}>Verificar<span className="so-leitor"> (abre em nova aba)</span></a> : <p className="cert-arquivo">Certificado em arquivo</p>}
           </div></li>;
       })}</ul>;
-      // Só as certificações técnicas (IA, nuvem, dados e segurança) ficam abertas; cursos gerais e treinamentos, recolhidos.
-      return gi <= 1
-        ? <section key={g.id} className="grupo" id={g.id} hidden={oculto} aria-labelledby={"t-" + g.id}><h2 id={"t-" + g.id}>{g.title}</h2><p className="gr-desc">{g.description}</p>{grade}</section>
-        : <details key={g.id + (on === g.id)} className="mais vidro" id={g.id} hidden={oculto} open={on === g.id}><summary><span>{g.title} ({g.items.length})<small>{g.description}</small></span><Icon name="plus" size={24}/></summary><div>{grade}</div></details>;
-    })}
+
+  return <>
+    <div className="pg-topo"><h1>Certificações</h1>
+      <p>{total} certificados e credenciais, dos mais importantes aos introdutórios, com as provas de inteligência artificial e de nuvem primeiro. Clique na imagem para ampliar; quando houver, o botão Verificar abre a página oficial do emissor.</p></div>
+    <div className="filtros" role="group" aria-label="Filtrar certificações">
+      <button type="button" aria-pressed={on === "todas"} onClick={() => setOn("todas")}>Todas <span>{total}</span></button>
+      {certificationGroups.map(g => <button key={g.id} type="button" aria-pressed={on === g.id} onClick={() => setOn(g.id)}>{g.chip} <span>{g.items.length}</span></button>)}
+    </div>
+    {grupo
+      ? <section className="grupo" aria-labelledby="t-grupo"><h2 id="t-grupo">{grupo.title}</h2><p className="gr-desc">{grupo.description}</p>{grade(grupo.items)}</section>
+      : <><section className="grupo" aria-labelledby="t-grupo"><h2 id="t-grupo">Principais</h2><p className="gr-desc">Provas de inteligência artificial, nuvem e segurança e os cursos mais técnicos.</p>{grade(all.slice(0, abertas))}</section>
+        <details className="mais vidro"><summary><span>Mais cursos e treinamentos ({total - abertas})<small>Dos mais técnicos aos introdutórios, com os treinamentos que ministrei</small></span><Icon name="plus" size={24}/></summary><div>{grade(all.slice(abertas))}</div></details></>}
     <dialog ref={ref} className="janela" aria-label="Certificado ampliado" onClick={e => { if (e.target === ref.current) ref.current?.close(); }}>
       {current && <div className="jn-dentro">
         <div className="jn-topo"><span>{list.indexOf(current) + 1} de {list.length}</span><button type="button" className="ib" onClick={() => ref.current?.close()} aria-label="Fechar"><Icon name="plus" size={22} className="ic ic-fechar"/></button></div>

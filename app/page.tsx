@@ -1,3 +1,4 @@
+import {Fragment} from "react";
 import Link from "next/link";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
@@ -6,12 +7,13 @@ import Contato from "@/components/Contato";
 import ResumeButton from "@/components/ResumeButton";
 import Situacao from "@/components/Situacao";
 import Texto from "@/components/Texto";
-import Fluxo from "@/components/inicio/Fluxo";
 import Peca3D from "@/components/inicio/Peca3D";
+import Fluxo from "@/components/inicio/Fluxo";
+import {desenhos} from "@/components/projetos/Desenhos";
 import {caseBySlug, cases} from "@/lib/cases";
 import {certificationGroups, issuers} from "@/lib/certifications";
 import {featured, info, singular} from "@/lib/portfolio";
-import {especialidades, hero, now, stats, statsNote, termos, timeline} from "@/lib/home";
+import {especialidades, hero, iaNuvem, lideranca, now, stats, termos, timeline} from "@/lib/home";
 import {asset} from "@/lib/paths";
 import {pageMeta} from "@/lib/seo";
 
@@ -49,8 +51,8 @@ export default function Home() {
     </section>
 
     <section className="numeros cx" aria-label="Números">
-      <dl>{stats.map(x => <div key={x.label} className="rv"><dt>{x.label}</dt><dd className={x.value.length > 14 ? "longo" : undefined}>{x.value}</dd></div>)}</dl>
-      <p className="nota">{statsNote.before}<Link href={statsNote.link.href}>{statsNote.link.text}</Link>{statsNote.after}</p>
+      <dl>{stats(cases.length).map(x => <div key={x.label} className="rv"><dt>{x.label}</dt><dd>{x.value}</dd></div>)}</dl>
+      <p className="nota"><b>IA e nuvem:</b> {iaNuvem.map((x, i) => <Fragment key={x}><span className="junto">{x + (i < iaNuvem.length - 2 ? "," : i < iaNuvem.length - 1 ? " e" : ".")}</span> </Fragment>)}</p>
     </section>
 
     <section className="bloco cx" aria-labelledby="hoje">
@@ -70,7 +72,7 @@ export default function Home() {
       <div className="centro rv"><h2 id="destaques" className="t2">Projetos em destaque</h2>
         <Link className="bt g" href="/projetos/">Ver os {cases.length} estudos de caso</Link></div>
       {destaques.map(c => {
-        const i = info[c.slug], tech = c.category.split(" · ").slice(1).join(" · ");
+        const Desenho = desenhos[c.slug], i = info[c.slug], tech = c.category.split(" · ").slice(1).join(" · ");
         return <article key={c.slug} className={"destaque" + (c.cover ? " com-tela" : "")}>
           <div className="dq-texto rv">
             <Situacao slug={c.slug}/>
@@ -81,7 +83,7 @@ export default function Home() {
           </div>
           <div className="dq-demo vidro">{c.cover
             ? <div className="tela"><img src={asset(c.cover.src)} alt={c.cover.alt} width={c.cover.width} height={c.cover.height} loading="lazy" decoding="async"/></div>
-            : <Fluxo diagram={c.architecture.diagram}/>}</div>
+            : Desenho ? <Desenho/> : <Fluxo diagram={c.architecture.diagram}/>}</div>
         </article>;
       })}
     </section>
@@ -91,6 +93,11 @@ export default function Home() {
         <Link className="bt g" href="/experiencia/">Completa<span className="so-leitor">: ver a trajetória</span></Link></div>
       <ol className="linha">{timeline.map(t => <li key={t.name} className={t.current ? "agora" : undefined}>
         <h3>{t.name}</h3> <p className="periodo">{t.period}</p> <p><Texto>{t.text}</Texto></p></li>)}</ol>
+    </section>
+
+    <section className="bloco cx lid" aria-labelledby="lideranca">
+      <div className="rv"><h2 id="lideranca" className="t2">Liderança</h2><p>{lideranca.abre}</p></div>
+      <dl>{lideranca.itens.map(([t, x]) => <div key={t} className="rv"><dt>{t}</dt><dd>{x}</dd></div>)}</dl>
     </section>
 
     <section className="bloco cx certs" aria-labelledby="certificacoes">

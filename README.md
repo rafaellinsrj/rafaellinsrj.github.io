@@ -40,8 +40,8 @@ O build gera o site estático em `out/`. Não é necessário um servidor Node.js
 - `lib/cases/<slug>.ts`: conteúdo de cada estudo de caso; `lib/cases/index.ts` é gerado por `node scripts/gen-cases-index.mjs`.
 - `lib/portfolio.ts`: ordem, seções, filtros e destaques; `lib/home.ts`: textos e números da página inicial; `lib/seo.ts`: metadados por página.
 - `lib/experience.ts`: trajetória profissional (datas iguais ao LinkedIn).
-- `components/inicio/`: peça 3D da primeira tela e demonstração dos casos; `components/projetos/`: cartão, filtros, diagrama e galeria ampliável.
-- `lib/laminas3d.js` e `lib/planeta.js`: peça 3D da primeira tela e planeta do contato, em WebGL2, sem biblioteca; `lib/pausa.ts`: pausa única das animações; `lib/rede.ts`: rede do fundo.
+- `components/inicio/`: peça 3D da primeira tela e demonstração dos casos; `components/projetos/`: cartão, filtros, diagrama, desenhos dos dois casos sem tela (textos em `lib/diagramas.ts`) e galeria ampliável.
+- `lib/laminas3d.js` e `lib/planeta.js`: peça 3D da primeira tela e planeta do contato, em WebGL2, sem biblioteca; `lib/rede.ts`: rede do fundo.
 - `components/Icon.tsx`: ícones SVG da biblioteca Tabler (licença MIT).
 - `scripts/qa.mjs` e `scripts/capture.mjs`: conferências do site gerado (links, imagens, emojis, currículo, títulos, rolagem horizontal e capturas).
 - `app/estilo.css`: estilos e adaptação para celulares.

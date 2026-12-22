@@ -25,7 +25,7 @@ export default function Sobre() {
     <section className="formacao" aria-label="Formação">
       <div><p className="passo">Formação acadêmica</p><h3>Inteligência Artificial</h3><p>Unifeso · 3º período · On-line<br/>Em andamento</p></div>
       <div><h3>Gestão Estratégica de Negócios</h3><p>Pós-graduação · Fundação Getulio Vargas</p><h3>Engenharia de Produção</h3><p>Universidade Veiga de Almeida</p></div>
-      <div><h3>Formação complementar</h3><p>Gestão de Processos e Melhoria Contínua · FGV</p><p>Português nativo · Inglês intermediário</p></div>
+      <div><h3>Idiomas</h3><p>Português nativo · Inglês intermediário</p></div>
     </section>
   </>;
 }

@@ -1,10 +1,9 @@
 "use client";
 import {useEffect, useRef, useState} from "react";
-import {ouvirPausa, pausada} from "@/lib/pausa";
 import {criarPlaneta} from "@/lib/planeta";
 
 // Terra atrás do contato, com imagem de satélite: os mapas só são baixados quando a seção chega perto da tela, o planeta
-// sobe quando ela aparece e gira devagar. Só anima na tela, para com o botão de pausar e fica imóvel para quem pede menos
+// sobe quando ela aparece e gira devagar. Só anima na tela, para fora dela e fica imóvel para quem pede menos
 // movimento. Sem WebGL, sem JavaScript ou sem os mapas, fica o arco em CSS.
 export default function Planeta() {
   const ref = useRef<HTMLCanvasElement>(null), arco = useRef<HTMLElement>(null), [ok, setOk] = useState(false);
@@ -27,8 +26,7 @@ export default function Planeta() {
     };
     const seguir = () => {
       cancelAnimationFrame(quadro); quadro = 0; antes = 0; if (!pronto) return;
-      if (parado.matches) desenha(); else if (visivel && !pausada() && document.visibilityState === "visible") quadro = requestAnimationFrame(laco);
-      else if (visivel && t === 0) { t = 3; desenha(); } // chegou aqui já pausado: mostra o planeta inteiro, sem girar
+      if (parado.matches) desenha(); else if (visivel && document.visibilityState === "visible") quadro = requestAnimationFrame(laco);
     };
     const perto = new IntersectionObserver(e => {
       if (!e[0].isIntersecting) return; perto.disconnect();
@@ -36,8 +34,8 @@ export default function Planeta() {
     }, {rootMargin: "900px 0px"}); perto.observe(cv);
     const olho = new IntersectionObserver(e => { visivel = e[0].isIntersecting; seguir(); }, {rootMargin: "0px 0px -12% 0px"}); olho.observe(cv);
     const tamanho = new ResizeObserver(medir); tamanho.observe(cv); medir();
-    const solta = ouvirPausa(seguir); document.addEventListener("visibilitychange", seguir); parado.addEventListener("change", seguir);
-    return () => { vivo = false; cancelAnimationFrame(quadro); perto.disconnect(); olho.disconnect(); tamanho.disconnect(); solta(); document.removeEventListener("visibilitychange", seguir); parado.removeEventListener("change", seguir); };
+    document.addEventListener("visibilitychange", seguir); parado.addEventListener("change", seguir);
+    return () => { vivo = false; cancelAnimationFrame(quadro); perto.disconnect(); olho.disconnect(); tamanho.disconnect(); document.removeEventListener("visibilitychange", seguir); parado.removeEventListener("change", seguir); };
   }, []);
   return <><i ref={arco} className="arco" data-planeta={ok || undefined} aria-hidden="true"/><canvas ref={ref} className="planeta" aria-hidden="true"/></>;
 }
